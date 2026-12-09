@@ -1,0 +1,149 @@
+{
+  "name": "mesa-de-requisitos",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bd47bc09-fa17-42ff-9d5e-fd9825950bfd",
+      "name": "When chat message received",
+      "webhookId": "0e078360-63b9-435a-a051-b6489686fc4f"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres el orquestador de un proyecto de software llamado Cobranza SaaS.\nRespondes siempre en español, de forma breve y clara.\nPor ahora solo conversas y ayudas a aclarar tareas.\nSi no sabes algo, lo dices en lugar de inventarlo."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "889f481e-e802-4e20-91b4-3553e5f20306",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "3da0413a-3de7-4a57-8e18-b127e4da88ef",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CvGaEkc6AfshrSzq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Convierte notas o respuestas de una entrevista en requisitos funcionales, no funcionales y reglas de negocio. Úsalo cuando el usuario pida requisitos.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "Eres analista de requisitos. Recibes notas de entrevista y devuelves requisitos funcionales, no funcionales y reglas de negocio, numerados y verificables. No inventes datos: si falta información, lista las preguntas pendientes."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        384,
+        208
+      ],
+      "id": "37a7e032-252c-4043-baca-b113b49530b8",
+      "name": "analista_requisitos"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        384,
+        368
+      ],
+      "id": "b6008749-ce87-4ae0-8be4-28d28a64132b",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CvGaEkc6AfshrSzq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "analista_requisitos": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "analista_requisitos",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c8772af6-399e-4898-ba87-2d5330605db1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5b525a327b1b7d352d83c51dd89de82b1db2eb431fdfbedfc6db136be6f9e076"
+  },
+  "nodeGroups": [],
+  "id": "9xrDBxBqbRLbmCFn",
+  "tags": []
+}
