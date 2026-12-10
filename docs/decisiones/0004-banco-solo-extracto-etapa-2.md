@@ -26,10 +26,11 @@ En la etapa 2 solo se sube el extracto bancario. No hay API bancaria.
 
 - PA-18 pasa a "Resueltas".
 - Se agrega RN-91 con esta regla.
-- Pendiente: la parte de PA-18 sobre cómo aparecen los pagos de Yappy en el extracto no queda respondida por esta decisión. Tampoco se define el formato del extracto. Quién lo sube lo indicó Emanuel el 2026-12-10: solo Luis y el gerente (M-41, M-07, RN-91), sin confirmar con Carlos.
+- Pendiente: la parte de PA-18 sobre cómo aparecen los pagos de Yappy en el extracto no queda respondida por esta decisión. Tampoco se define el formato del extracto. Quién lo sube lo indicó Emanuel el 2026-12-10: solo Luis y el gerente (M-41, M-07, RN-91). Carlos confirmó quién sube el extracto en la 4.ª ronda (M-41); quién ve la información del banco (M-07) sigue siendo indicación de Emanuel.
 
 ## Historial
 
 - 2026-12-10: decisión registrada (aceptada).
 - 2026-12-10: se completó el motivo con lo que dicen los documentos.
 - 2026-12-10: indicación de Emanuel sobre quién sube y quién ve el extracto (M-41, M-07).
+- 2026-12-10: lo de Yappy en el extracto y la plantilla propia del extracto pasan a `docs/roadmap.md` (etapa 2).

@@ -5,6 +5,7 @@ Fuente: `docs/03-notas-entrevista.md` (Carlos Mendoza) y, desde 2026-12-10, `doc
 Convenciones:
 - Origen "P10" = respuesta del cliente a la pregunta 10 de las notas de entrevista.
 - Origen "validación PA-xx" = respuesta de Carlos a esa pregunta abierta, en `docs/05-respuestas-validacion-carlos.md`. La pregunta ya está en "Resueltas" de `docs/preguntas-abiertas.md`. "validación PA-xx (2.ª ronda)" y "(3.ª ronda)" = respuesta de Carlos en la segunda o en la tercera ronda de `docs/05-respuestas-validacion-carlos.md`.
+- Origen "validación 4.ª ronda" = respuesta de Carlos en la cuarta ronda de `docs/05-respuestas-validacion-carlos.md`, a casos límite que dejó la tercera (no tienen PA propia).
 - Origen "indicación de Emanuel (fecha)" = instrucción de Emanuel que Carlos todavía no confirmó.
 - Origen "decisión NNNN" = decisión de Emanuel registrada en `docs/decisiones/`.
 - "ver PA-xx" = el dato falta o es ambiguo y está registrado como pregunta abierta en `docs/preguntas-abiertas.md`. No se decide aquí.
@@ -26,7 +27,7 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-04 | Solo el gerente aprueba pasar a un cliente nuevo a crédito y fijar su límite. | P10, P12 |
 | RN-05 | Solo el gerente aprueba subir el límite de crédito o cambiar el plazo de un cliente. | P12 |
 | RN-06 | El plazo corre desde la fecha de entrega firmada. Si no hay fecha de entrega cargada, se usa la fecha de la factura. | P10, validación PA-01 |
-| RN-07 | Si el vencimiento cae en domingo o feriado, se cobra el siguiente día hábil. Los feriados son los nacionales más las fechas propias que agregue el gerente (RN-89). Los recordatorios que caen en domingo o feriado siguen RN-98. | P10, validación PA-17, validación PA-42 (3.ª ronda) |
+| RN-07 | Corrimiento por domingo o feriado. Si el vencimiento cae en domingo o feriado, se corre una sola vez, al siguiente día hábil, y se cobra ese día. Si un recordatorio (RN-48) cae en domingo o feriado, se corre al siguiente día hábil, siempre que queden al menos 3 días desde el último mensaje que realmente salió al cliente; si no, se omite. Los 3 días se cuentan desde el mensaje que realmente salió, no desde la fecha original (RN-82). Los feriados son los nacionales más las fechas propias que agregue el gerente (RN-89). Esta regla absorbe a RN-98. | P10, validación PA-17, validación PA-42 (3.ª ronda), validación 4.ª ronda |
 | RN-08 | El plazo se asigna por cliente (15, 30, 45 o 60 días) y entra al MVP. Los clientes grandes (cadenas) tienen términos negociados de 45 o 60 días. En diciembre el gerente cambia a mano el plazo de los clientes buenos. | P10, P27, validación PA-05 |
 | RN-09 | A algunos clientes grandes se les da 2% de descuento por pronto pago si pagan dentro de los primeros 8 días. El pronto pago y los términos de cadena quedan para después del MVP. | P10, P27, validación PA-05 |
 | RN-10 | Los recargos por mora existen "de palabra" pero nunca se cobran. El sistema podrá calcular y mostrar el recargo solo al gerente, y nunca lo cobra por sí solo. Esta función sale del MVP y queda apagada. El porcentaje y la base de cálculo son parámetros sin valores definidos todavía; Carlos avisará cuando decida cobrarlo. | P10, validación PA-02, validación PA-37 (2.ª ronda) |
@@ -59,7 +60,7 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-26 | Un pago aplicado puede revertirse con motivo y con rastro en la auditoría. Sin confirmar con Carlos. Para cheque devuelto, ver RN-29. | notas-tutor (P30), validación PA-04 |
 | RN-27 | Un pago que no se puede identificar se guarda con el estado "sin identificar". No cambia el estado de ningún cliente. Luis lo ve en una lista y lo resuelve. Si pasa de 5 días, el sistema avisa automáticamente a Luis y al gerente a la vez, en el tablero del gerente y por correo. Anotación: confirmar con Luis (todavía no fue entrevistado). | P11, validación PA-03, validación PA-38 (2.ª ronda), indicación de Emanuel (2026-12-10) |
 | RN-28 | Un pago de más o duplicado se deja como saldo a favor. El saldo a favor entra al MVP y se ve en pantalla. Luis lo aplica a mano y el sistema le sugiere la factura. | P11, validación PA-21 |
-| RN-91 | En la etapa 2 los pagos bancarios se incorporan subiendo el extracto bancario. No hay conexión por API con el banco. Solo Luis y el gerente suben el extracto y ven la información del banco (M-41, M-07). | decisión 0004, P23, indicación de Emanuel (2026-12-10) |
+| RN-91 | En la etapa 2 los pagos bancarios se incorporan subiendo el extracto bancario. No hay conexión por API con el banco. Solo Luis y el gerente suben el extracto y ven la información del banco (M-41, M-07). | decisión 0004, P23, validación 4.ª ronda (quién sube el extracto), indicación de Emanuel (2026-12-10) (quién ve la información del banco) |
 | RN-29 | Si un cheque rebota, Luis lo registra. El sistema reabre la factura y propone el cargo por cheque devuelto, de B/. 25 (configurable), y el paso del cliente a pagar de contado. El gerente confirma. | P10, P11, P30, validación PA-04, validación PA-27 |
 | RN-30 | El gerente confirma qué hacer con el cliente tras un cheque devuelto (cargo y paso a contado). El sistema propone, no lo aplica solo. | P12, validación PA-27 |
 
@@ -84,7 +85,7 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | ID | Regla | Origen |
 |---|---|---|
 | RN-40 | De 1 a 15 días de atraso: mensajes por WhatsApp del cobrador (hoy Rosa), en las fechas de RN-48 (3, 7 y 15 días después del vencimiento). Nunca más de un mensaje cada 3 días (RN-82). | P9 (paso 7), validación PA-30, validación PA-39 (2.ª ronda) |
-| RN-41 | De 16 a 30 días de atraso: llamada del cobrador. Si el cliente promete pagar en una fecha, la promesa se registra. | P9 (paso 7), P27 (punto 10) |
+| RN-41 | De 16 a 30 días de atraso: llamada del cobrador. Si el cliente promete pagar en una fecha, la promesa se registra. Las llamadas las decide Rosa y no cuentan para el límite de mensajes de RN-82. | P9 (paso 7), P27 (punto 10), validación 4.ª ronda |
 | RN-42 | De 31 a 60 días de atraso: el vendedor visita al cliente y el gerente se entera. | P9 (paso 7) |
 | RN-43 | A más de 60 días de atraso: carta formal firmada por el gerente. | P9 (paso 7) |
 | RN-44 | Una deuda de más de 90 días y de más de B/. 2,000 pasa a revisión de abogado. El monto es configurable. | P9 (paso 7), validación PA-29 |
@@ -96,23 +97,23 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 
 | ID | Regla | Origen |
 |---|---|---|
-| RN-48 | Los recordatorios se envían antes y después del vencimiento (hoy no hay aviso previo): 3 días antes del vencimiento, el día del vencimiento y 3, 7 y 15 días después. Todos quedan separados por 3 días o más, así que respetan el límite de RN-82. Las fechas son configurables. Si una fecha cae en domingo o feriado, ver RN-98. | P9, P27 (punto 9), notas-tutor (P9), validación PA-30, validación PA-39 (2.ª ronda) |
+| RN-48 | Los recordatorios se envían antes y después del vencimiento (hoy no hay aviso previo): 3 días antes del vencimiento, el día del vencimiento y 3, 7 y 15 días después. Todos quedan separados por 3 días o más, así que respetan el límite de RN-82. Las fechas son configurables. Si una fecha cae en domingo o feriado, ver RN-07. | P9, P27 (punto 9), notas-tutor (P9), validación PA-30, validación PA-39 (2.ª ronda) |
 | RN-49 | Al inicio, Rosa revisa la lista de recordatorios antes de que salgan, y Luis si ella no está. Los casos "raros" siguen pasando por revisión: exentos, disputas, saldos de más de B/. 2,000 y clientes con promesa vigente. Cuando pase un mes sin ningún mensaje equivocado (RN-95 a RN-97), el resto podrá pasar a envío automático. El paso es un interruptor que solo el gerente cambia (M-36). El interruptor no existe en el MVP: hasta que haya envío oficial (API oficial), el envío es solo semiautomático y lo hace Rosa (RN-56, decisión 0002). | P12, P27 (punto 9), validación PA-30, validación PA-34, validación PA-40 (2.ª ronda), validación PA-41 (3.ª ronda), decisión 0002 (actualizada 2026-12-10) |
 | RN-50 | El envío de recordatorios debe poder pausarse. Lo pausan Rosa, Luis o el gerente. | P8, P27 (punto 9), validación PA-35 |
-| RN-51 | Los recordatorios salen solo entre las 8 a.m. y las 6 p.m., nunca en domingo ni en feriados (feriados según RN-07), en hora de Panamá. Qué pasa con un recordatorio que cae en domingo o feriado: RN-98. | P18, P22, P27 (punto 9), validación PA-30, validación PA-42 (3.ª ronda) |
+| RN-51 | Los recordatorios salen solo entre las 8 a.m. y las 6 p.m., nunca en domingo ni en feriados (feriados según RN-07), en hora de Panamá. Qué pasa con un recordatorio que cae en domingo o feriado: RN-07. | P18, P22, P27 (punto 9), validación PA-30, validación PA-42 (3.ª ronda) |
 | RN-52 | El cobro debe ser respetuoso: sin mensajes de madrugada ni acoso. | P24 |
 | RN-53 | A los clientes exentos (unos 20 clientes antiguos y las cadenas, lista en RN-15) no se les envía mensaje automático: los llama Rosa. | P28 (punto 7), notas-tutor (semillas), validación PA-07, validación PA-08 |
 | RN-54 | Cada contacto debe tener consentimiento trazable para recibir mensajes. Sin confirmar con Carlos. Cómo debe ser el consentimiento: ver L-02. | notas-tutor (semillas) |
 | RN-55 | No se automatiza WhatsApp de una forma que pueda causar el bloqueo del número de la empresa. Reglas de la plataforma oficial: ver L-08. | P22, P28 (punto 8), decisión 0002 |
 | RN-56 | En el MVP el envío por WhatsApp es semiautomático: el sistema arma la lista y el mensaje y Rosa los envía con un clic. La API oficial (WhatsApp Business Platform) se investiga después. | P27, notas-tutor (semillas), decisión 0002 |
 | RN-81 | Los mensajes de cobro tratan al cliente de "usted", con tono respetuoso. | validación PA-08 |
-| RN-82 | Máximo un mensaje cada 3 días por cliente. Este límite prevalece sobre cualquier otra regla de envío; el calendario de RN-48 ya lo respeta y un envío corrido por RN-98 también debe respetarlo. | validación PA-08, validación PA-39 (2.ª ronda), validación PA-42 (3.ª ronda) |
+| RN-82 | Máximo un mensaje cada 3 días por cliente. Este límite prevalece sobre cualquier otra regla de envío; el calendario de RN-48 ya lo respeta y un envío corrido por RN-07 también debe respetarlo. Los 3 días se cuentan desde el mensaje que realmente salió, no desde la fecha original. El límite es solo para mensajes: las llamadas y las visitas no cuentan, y las decide Rosa. | validación PA-08, validación PA-39 (2.ª ronda), validación PA-42 (3.ª ronda), validación 4.ª ronda |
 | RN-83 | Si el cliente responde un mensaje, los envíos a ese cliente se pausan y Rosa lo atiende. | validación PA-08 |
 | RN-84 | Rosa redacta los textos de los mensajes y el gerente los aprueba. | validación PA-08 |
 | RN-95 | Un mensaje de cobro equivocado lo pueden reportar Rosa, Luis, el supervisor o el vendedor al que le reclaman. Reportarlo no es lo mismo que registrarlo (RN-96). | P8, P11, validación PA-41 (3.ª ronda) |
-| RN-96 | Un mensaje equivocado lo registran Rosa o Luis, con motivo: cliente equivocado, ya pagado o monto mal. El registro queda en el historial del cliente. | validación PA-41 (3.ª ronda) |
+| RN-96 | Un mensaje equivocado lo registran Rosa o Luis, con motivo. La lista inicial de motivos es: cliente equivocado, ya pagado y monto mal; más "otro", con texto libre. El registro queda en el historial del cliente. | validación PA-41 (3.ª ronda), validación 4.ª ronda |
 | RN-97 | El gerente ve el conteo mensual de mensajes equivocados. | validación PA-41 (3.ª ronda) |
-| RN-98 | Si un recordatorio cae en domingo o feriado, se corre al siguiente día hábil, siempre que queden al menos 3 días desde el último mensaje al cliente. Si no, se omite. | validación PA-42 (3.ª ronda) |
+| RN-98 | RN-98: fusionada en RN-07 (2026-12-10) | validación PA-42 (3.ª ronda); orígenes combinados en RN-07 |
 
 ### G. Datos, auditoría, retención y privacidad
 
@@ -151,7 +152,7 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-80 | El contador externo es de solo lectura y exportación: no modifica nada. | P6 |
 | RN-88 | Cuando haya conexión directa con facturación, las facturas nuevas deben aparecer en 15 a 30 minutos. | P18, validación PA-09 |
 | RN-90 | La importación usa una plantilla propia del sistema, en Excel o CSV. No depende de la API ni del export del proveedor de facturación. | decisión 0001 |
-| RN-92 | (candidata a RNF) Si el sistema se cae en horario normal, la respuesta del proveedor es en 4 horas; en quincena, en 1 hora. Con aviso el mismo día. Carlos pidió que quede por escrito. | validación PA-19 |
+| RN-92 | (candidata a RNF) Si el sistema se cae en horario normal, la respuesta del proveedor es en 4 horas; en quincena, en 1 hora. Con aviso el mismo día. Carlos pidió que quede por escrito. "Horario normal" es de lunes a sábado, de 7 a.m. a 7 p.m. "Quincena" es del 14 al 16 y del 29 al 1. "Respuesta" es que alguien conteste a Carlos y empiece a trabajar; la solución puede tardar más. | validación PA-19, validación 4.ª ronda |
 | RN-93 | (candidata a RNF o contrato) Si Emanuel no sigue con el proyecto, Carlos puede acceder al código o a una copia. | validación PA-20, decisión 0005 |
 
 ---
@@ -199,7 +200,7 @@ Leyenda: "Sí" y "No" están dichos en las notas o en la validación de Carlos (
 | M-35 | Aprobar los textos de los mensajes de cobro | Sí (validación PA-08) | No, no nombrado (validación PA-08) | No, no nombrado (validación PA-08) | No, no nombrado (validación PA-08) | No, no nombrado (validación PA-08) |
 | M-36 | Activar el envío automático de recordatorios (interruptor). Fuera del MVP: no existe hasta que haya envío oficial (API oficial); en el MVP el envío es solo semiautomático (decisión 0002). Los permisos valen para cuando exista | Sí, solo él (validación PA-40, 2.ª ronda) | No, por exclusividad (validación PA-40, 2.ª ronda) | No, por exclusividad (validación PA-40, 2.ª ronda) | No, por exclusividad (validación PA-40, 2.ª ronda) | No, por exclusividad (validación PA-40, 2.ª ronda) |
 | M-37 | Reportar un mensaje de cobro equivocado | No, no nombrado (validación PA-41, 3.ª ronda) | Sí (validación PA-41, 3.ª ronda) | Sí, el vendedor al que le reclaman (validación PA-41, 3.ª ronda) | Sí, Rosa y Luis (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) |
-| M-38 | Registrar un mensaje de cobro equivocado, con motivo (cliente equivocado, ya pagado, monto mal) | No, no nombrado (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | Sí, Rosa y Luis (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) |
+| M-38 | Registrar un mensaje de cobro equivocado, con motivo (cliente equivocado, ya pagado, monto mal u otro con texto libre; validación 4.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | Sí, Rosa y Luis (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) |
 | M-39 | Ver el conteo mensual de mensajes equivocados | Sí (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) | No, no nombrado (validación PA-41, 3.ª ronda) |
 | M-40 | Marcar a mano una factura como anulada (con saldo cero e historial) cuando el reporte de facturación no trae el estado | Sí, solo él (validación PA-24, 3.ª ronda) | No, por exclusividad (validación PA-24, 3.ª ronda) | No, por exclusividad (validación PA-24, 3.ª ronda) | No, por exclusividad (validación PA-24, 3.ª ronda) | No, por exclusividad (validación PA-24, 3.ª ronda) |
-| M-41 | Subir el extracto bancario (etapa 2) | Sí (indicación de Emanuel, 2026-12-10; decisión 0004; sin confirmar con Carlos) | No, no nombrado (indicación de Emanuel, 2026-12-10) | No, no nombrado (indicación de Emanuel, 2026-12-10) | Luis: Sí. Rosa: No (P23, indicación de Emanuel, 2026-12-10) | No, no nombrado (indicación de Emanuel, 2026-12-10) |
+| M-41 | Subir el extracto bancario (etapa 2) | Sí (validación 4.ª ronda; decisión 0004) | No, no nombrado (validación 4.ª ronda) | No, no nombrado (validación 4.ª ronda) | Luis: Sí. Rosa: No (P23, validación 4.ª ronda) | No, no nombrado (validación 4.ª ronda) |

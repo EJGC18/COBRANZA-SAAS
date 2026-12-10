@@ -122,3 +122,18 @@ PA-24: si el reporte de facturación trae la factura como anulada, que el sistem
 Mensaje equivocado (nueva): lo puede reportar Rosa, Luis, el supervisor o el vendedor al que reclaman. Rosa o Luis lo registran con motivo (cliente equivocado, ya pagado, monto mal). Queda en el historial del cliente, y yo veo el conteo del mes.
 Domingo o feriado (nueva): se corre al siguiente día hábil, siempre que queden al menos 3 días desde el último mensaje. Si no, se omite.
 PA-16 y PA-32: no son mías. Las ve el abogado y tú.
+
+---
+
+## Cuarta ronda
+
+Fecha: 2026-12-10
+
+Fuente: respuestas de Carlos Mendoza a casos límite que dejó la ronda 3 (no tienen PA propia). El texto se transcribe sin cambios.
+
+Mensaje corrido por domingo o feriado: los 3 días se cuentan desde el mensaje que realmente salió, no desde la fecha original.
+Vencimiento en feriado: se corre una sola vez, al siguiente día hábil.
+Llamadas: no cuentan. El límite es solo para mensajes. Las llamadas y visitas las decide Rosa.
+Motivos de mensaje equivocado: lista inicial con esos tres, más "otro" con un texto libre.
+Permiso de subir el extracto (M-41): lo confirmo. Solo Luis y yo.
+SLA: "horario normal" es lunes a sábado, de 7 a.m. a 7 p.m. "Quincena" son del 14 al 16 y del 29 al 1. "Respuesta" es que alguien me conteste y empiece a trabajar. La solución puede tardar más.

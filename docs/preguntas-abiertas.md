@@ -12,7 +12,7 @@ Cosas que no se pueden decidir con la información actual. Regla del proyecto: n
 
 | ID | Pregunta | Origen | Decide | Bloquea | Estado |
 |---|---|---|---|---|---|
-| PA-32 | Historial de gestiones (mensajes, llamadas, promesas): Carlos dijo 3 años, sujeto a lo que diga el abogado. ¿El abogado confirma 3 años o indica otro plazo? | P15, validación PA-32 | Abogado (Carlos aceptó su criterio) | RN-63 | Abierta |
+| (ninguna) | No hay dudas de negocio abiertas para Carlos. PA-32 pasó a "Dudas técnicas e investigación" el 2026-12-10, porque la decide el abogado. | | | | |
 
 ## Tensiones entre respuestas
 
@@ -25,6 +25,7 @@ Cosas que no se pueden decidir con la información actual. Regla del proyecto: n
 | ID | Pregunta | A quién / cómo | Decide | Bloquea | Estado |
 |---|---|---|---|---|---|
 | PA-24 | Facturas anuladas en la importación: ¿el reporte del proveedor de facturación incluye las facturas anuladas y trae su estado "anulada"? Parte resuelta el 2026-12-10 (3.ª ronda): si el reporte la trae como anulada, el sistema la marca con saldo cero y deja el historial; si no trae el estado, el gerente la marca a mano (RN-35, M-40). Falta solo la respuesta del proveedor. Va ligada a la decisión 0001 (que resolvió PA-14: plantilla propia) y a la pregunta pendiente de campos de la plantilla y CUFE (L-06). | Carlos se lo pregunta al proveedor de facturación (3.ª ronda). Origen: P11 | Proveedor | RN-35 | Abierta |
+| PA-32 | Historial de gestiones (mensajes, llamadas, promesas): Carlos dijo 3 años, sujeto a lo que diga el abogado. ¿El abogado confirma 3 años o indica otro plazo? | Origen: P15, validación PA-32 | Abogado (Carlos aceptó su criterio) | RN-63 | Abierta |
 | PA-16 | ¿En qué región se aloja el servidor (dentro o fuera de Panamá)? Depende de lo que establezca la investigación legal sobre la transferencia transfronteriza de datos personales (L-04). Carlos pidió saber dónde quedan sus datos. La base de datos ya se decidió: PostgreSQL (`docs/decisiones/0003-base-de-datos-postgresql.md`). | `docs/investigacion-legal.md` (L-04) | Abogado (L-04), Emanuel | RN-94 | Abierta |
 
 Las preguntas legales (retención, borrado de datos, consentimiento, CUFE) están en `docs/investigacion-legal.md`. De ellas dependen RN-54 (L-02), RN-62 (L-05) y RN-65 (L-03).
@@ -88,4 +89,4 @@ Fuente de las respuestas con fecha 2026-12-10: `docs/05-respuestas-validacion-ca
 | PA-39 | Prevalece el límite de un mensaje cada 3 días. Calendario: 3 días antes del vencimiento, el día del vencimiento, y 3, 7 y 15 días después. Todos separados por 3 días o más. Las fechas son configurables. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, segunda ronda | RN-48, RN-82 |
 | PA-40 | El paso a envío automático es un interruptor que solo el gerente cambia. El criterio es un mes sin ningún mensaje equivocado. El interruptor no existe en el MVP: no hay envío automático hasta que haya envío oficial (decisión 0002, actualizada el 2026-12-10). | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, segunda ronda | RN-49, M-36 |
 | PA-41 | Mensaje equivocado: lo puede reportar Rosa, Luis, el supervisor o el vendedor al que le reclaman. Lo registran Rosa o Luis con motivo (cliente equivocado, ya pagado, monto mal). Queda en el historial del cliente y el gerente ve el conteo del mes. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, tercera ronda | RN-49, RN-95, RN-96, RN-97, M-37, M-38, M-39 |
-| PA-42 | Un recordatorio que cae en domingo o feriado se corre al siguiente día hábil, siempre que queden al menos 3 días desde el último mensaje. Si no, se omite. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, tercera ronda | RN-07, RN-51, RN-82, RN-98 |
+| PA-42 | Un recordatorio que cae en domingo o feriado se corre al siguiente día hábil, siempre que queden al menos 3 días desde el último mensaje. Si no, se omite. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, tercera ronda | RN-07 (absorbió a RN-98), RN-51, RN-82 |
