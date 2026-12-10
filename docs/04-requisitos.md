@@ -1,10 +1,11 @@
 # Requisitos: reglas de negocio y matriz de roles (borrador, paso 1)
 
-Fuente: `docs/03-notas-entrevista.md` (Carlos Mendoza). Las notas del tutor (`docs/notas-tutor.md`) se citan como "notas-tutor" y no son palabras del cliente: lo que sale solo de ellas queda marcado como "sin confirmar con Carlos".
+Fuente: `docs/03-notas-entrevista.md` (Carlos Mendoza) y, desde 2026-12-10, `docs/05-respuestas-validacion-carlos.md`. Las notas del tutor (`docs/notas-tutor.md`) se citan como "notas-tutor" y no son palabras del cliente: lo que sale solo de ellas queda marcado como "sin confirmar con Carlos".
 
 Convenciones:
 - Origen "P10" = respuesta del cliente a la pregunta 10 de las notas de entrevista.
-- "ver PA-xx" = el dato falta o es ambiguo y está registrado en `docs/preguntas-abiertas.md`. No se decide aquí.
+- Origen "validación PA-xx" = respuesta de Carlos a esa pregunta abierta, en `docs/05-respuestas-validacion-carlos.md`. La pregunta ya está en "Resueltas" de `docs/preguntas-abiertas.md`.
+- "ver PA-xx" = el dato falta o es ambiguo y está registrado como pregunta abierta en `docs/preguntas-abiertas.md`. No se decide aquí.
 - "ver L-xx" = duda legal registrada en `docs/investigacion-legal.md`. No se decide aquí.
 
 Este documento aún no incluye requisitos funcionales, no funcionales ni historias de usuario.
@@ -17,16 +18,16 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 
 | ID | Regla | Origen |
 |---|---|---|
-| RN-01 | Un cliente nuevo compra de contado las primeras compras. Después de "unas tres" compras puede pasar a crédito con un límite bajo. Qué cuenta como "bajo" y si "tres" es exacto: ver PA-28. | P10 |
-| RN-02 | El plazo es de 15 días para la mayoría de los clientes. El plazo de 30 días es solo para clientes con más de un año y buen historial. Qué es "buen historial": ver PA-28. | P10 |
-| RN-03 | Cada cliente tiene un límite de crédito. Hoy se maneja por costumbre, más o menos el equivalente a dos meses de compras del cliente, y no está en el sistema. Si esa fórmula pasa a ser regla del sistema: ver PA-28. | P10, P13, P14 |
+| RN-01 | Un cliente nuevo compra de contado. Después de exactamente 3 compras de contado pagadas puede pasar a crédito con un límite bajo de B/. 500. | P10, validación PA-28 |
+| RN-02 | El plazo es de 15 días para la mayoría de los clientes. El plazo de 30 días es solo para clientes con buen historial, que es: más de 1 año sin atrasos de más de 15 días. | P10, validación PA-28 |
+| RN-03 | Cada cliente tiene un límite de crédito. Hoy se maneja por costumbre, más o menos el equivalente a dos meses de compras del cliente, y no está en el sistema. El sistema calcula "dos meses de compras" y lo muestra como sugerencia; el gerente aprueba el límite (RN-04, RN-05). | P10, P13, P14, validación PA-28 |
 | RN-04 | Solo el gerente aprueba pasar a un cliente nuevo a crédito y fijar su límite. | P10, P12 |
 | RN-05 | Solo el gerente aprueba subir el límite de crédito o cambiar el plazo de un cliente. | P12 |
-| RN-06 | Hoy el plazo corre desde la fecha de la factura, aunque el camión entregue uno o dos días después. Si debe correr desde la entrega firmada: ver PA-01. | P10 (PA-01) |
+| RN-06 | El plazo corre desde la fecha de entrega firmada. Si no hay fecha de entrega cargada, se usa la fecha de la factura. | P10, validación PA-01 |
 | RN-07 | Si el vencimiento cae en domingo o feriado, se cobra el siguiente día hábil. Calendario de feriados: ver PA-17. | P10 (PA-17) |
-| RN-08 | Los clientes grandes (cadenas) tienen términos negociados de 45 o 60 días, y en diciembre se amplía el plazo a los clientes buenos. Si entran al MVP como plazo por cliente: ver PA-05. | P10, P27 (PA-05) |
-| RN-09 | A algunos clientes grandes se les da 2% de descuento por pronto pago si pagan dentro de los primeros 8 días. Carlos lo ubica "para más adelante". Ver PA-05. | P10, P27 (PA-05) |
-| RN-10 | Los recargos por mora existen "de palabra" pero nunca se cobran. Si el sistema debe calcularlos y mostrarlos: ver PA-02. | P10 (PA-02) |
+| RN-08 | El plazo se asigna por cliente (15, 30, 45 o 60 días) y entra al MVP. Los clientes grandes (cadenas) tienen términos negociados de 45 o 60 días. En diciembre el gerente cambia a mano el plazo de los clientes buenos. | P10, P27, validación PA-05 |
+| RN-09 | A algunos clientes grandes se les da 2% de descuento por pronto pago si pagan dentro de los primeros 8 días. El pronto pago y los términos de cadena quedan para después del MVP. | P10, P27, validación PA-05 |
+| RN-10 | Los recargos por mora existen "de palabra" pero nunca se cobran. El sistema podrá calcular y mostrar el recargo solo al gerente, y nunca lo cobra por sí solo. Esta función sale del MVP y queda apagada. Tasa y base de cálculo: ver PA-37. | P10, validación PA-02 |
 
 ### B. Bloqueo de ventas y excepciones
 
@@ -36,7 +37,7 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-12 | Los días de mora que bloquean las ventas son configurables, no fijos. | P6, P27 (punto 8), notas-tutor (P11) |
 | RN-13 | Solo el gerente puede autorizar un pedido a un cliente bloqueado, y lo hace con una promesa de pago por escrito. | P10, P12, P30 |
 | RN-14 | Las excepciones de bloqueo autorizadas quedan registradas. | P30, P13 (reporte 5) |
-| RN-15 | Unos 20 clientes antiguos no se bloquean sin llamarlos primero. Solo el gerente autoriza esa exención y queda registrada. Quién mantiene la lista de exentos y cómo se registra: ver PA-07. | P30, notas-tutor (P30) (PA-07) |
+| RN-15 | Unos 20 clientes antiguos no se bloquean sin llamarlos primero. Solo el gerente autoriza esa exención y es el único que mantiene la lista de exentos, con motivo y fecha. | P30, notas-tutor (P30), validación PA-07 |
 | RN-16 | Antes de despachar se valida que el cliente no esté bloqueado y que el pedido no pase de su límite de crédito. | P12 |
 | RN-17 | Quien pide una excepción no puede ser quien la aprueba. El supervisor de ventas puede pedirla pero no aprobarla. | P6, P12 |
 
@@ -48,29 +49,31 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-19 | Un pago se aplica primero a la factura más antigua, salvo que el cliente indique otra. | P10 |
 | RN-20 | Se aceptan abonos (pagos parciales). | P10, P27 (punto 3) |
 | RN-21 | Un pago puede aplicarse a una o varias facturas. | P27 (punto 3), P2 (seguimiento 1) |
-| RN-22 | Al registrar un pago, el monto no puede ser mayor al saldo y debe traer el comprobante. Choca con el pago de más o duplicado (RN-28): ver PA-21. | P12 (PA-21) |
-| RN-23 | Un pago tiene al menos los estados "pendiente de confirmar" y "aplicado". El tutor propone además "registrado" (sin confirmar con Carlos). | P27 (punto 3), notas-tutor (semillas) |
-| RN-24 | Un cobro recibido por un vendedor en ruta (efectivo o cheque) queda "pendiente de confirmar" hasta que Luis lo vea en el banco o en el depósito. Hasta entonces no cuenta como pagado. Cómo entra en el MVP: ver PA-11. | P6, P12 (PA-11) |
-| RN-25 | Solo Luis aplica los pagos a las facturas. Quien gestiona el cobro (Rosa) no da por pagada una factura. | P6 |
-| RN-26 | Un pago aplicado puede revertirse con motivo y con rastro en la auditoría. Sin confirmar con Carlos. Para cheque devuelto, ver PA-04. | notas-tutor (P30), PA-04 |
-| RN-27 | Un pago que no se puede identificar hoy se anota aparte hasta aclararlo. Cómo se guarda para que el cliente no figure moroso: ver PA-03. | P11 (PA-03) |
-| RN-28 | Un pago de más o duplicado hoy se deja como saldo a favor y se aplica en la siguiente factura. Si entra al MVP y quién decide: ver PA-21. | P11 (PA-21) |
-| RN-29 | Si un cheque rebota, se reabre la factura, el cliente paga un cargo y pasa a pagar de contado. Monto del cargo y quién lo registra: ver PA-04. Si es automático o lo decide el gerente: ver PA-27. | P10, P11, P30 (PA-04, PA-27) |
-| RN-30 | El gerente aprueba qué hacer con el cliente tras un cheque devuelto. Esto no está conciliado con RN-29 (que lo presenta como consecuencia automática): ver PA-27. | P12 |
+| RN-22 | Al registrar un pago debe traer el comprobante. Si el monto es mayor al saldo o el pago está duplicado, el excedente queda como saldo a favor (RN-28); la versión anterior de esta regla no permitía montos mayores al saldo. Qué comprobante lleva el cobro en ruta sin foto: ver PA-36. | P12, validación PA-21 (PA-36) |
+| RN-23 | Un pago tiene al menos los estados "pendiente de confirmar", "aplicado" y "sin identificar". El tutor propone además "registrado" (sin confirmar con Carlos). | P27 (punto 3), notas-tutor (semillas), validación PA-03 |
+| RN-24 | Un cobro recibido por un vendedor en ruta (efectivo o cheque) lo registra el vendedor en un formulario simple, sin foto, y queda "pendiente de confirmar" hasta que Luis lo confirme al verlo en el banco o en el depósito. Hasta entonces no cuenta como pagado. La foto del comprobante queda para después del MVP. Qué comprobante lleva: ver PA-36. | P6, P12, validación PA-11 (PA-36) |
+| RN-25 | Solo Luis aplica los pagos a las facturas, con el gerente de respaldo. Quien gestiona el cobro (Rosa) no da por pagada una factura. | P6, validación PA-34 |
+| RN-26 | Un pago aplicado puede revertirse con motivo y con rastro en la auditoría. Sin confirmar con Carlos. Para cheque devuelto, ver RN-29. | notas-tutor (P30), validación PA-04 |
+| RN-27 | Un pago que no se puede identificar se guarda con el estado "sin identificar". No cambia el estado de ningún cliente. Luis lo ve en una lista y, si pasa de 5 días, se avisa al gerente. Quién avisa, Luis o el sistema: ver PA-38. | P11, validación PA-03 (PA-38) |
+| RN-28 | Un pago de más o duplicado se deja como saldo a favor. El saldo a favor entra al MVP y se ve en pantalla. Luis lo aplica a mano y el sistema le sugiere la factura. | P11, validación PA-21 |
+| RN-29 | Si un cheque rebota, Luis lo registra. El sistema reabre la factura y propone el cargo por cheque devuelto, de B/. 25 (configurable), y el paso del cliente a pagar de contado. El gerente confirma. | P10, P11, P30, validación PA-04, validación PA-27 |
+| RN-30 | El gerente confirma qué hacer con el cliente tras un cheque devuelto (cargo y paso a contado). El sistema propone, no lo aplica solo. | P12, validación PA-27 |
 
 ### D. Notas de crédito, anulaciones, disputas y deuda perdida
 
 | ID | Regla | Origen |
 |---|---|---|
-| RN-31 | Una nota de crédito (devolución o reclamo) baja el saldo de la factura a la que afecta. Si entra al MVP al menos por importación: ver PA-10. | P9, P11, P13 (PA-10) |
-| RN-32 | Una nota de crédito de hasta B/. 100 la aprueba el supervisor de ventas. | P12 |
-| RN-33 | Una nota de crédito de más de B/. 100 la aprueba el gerente. | P12 |
+| RN-31 | Una nota de crédito (devolución o reclamo) baja el saldo de la factura a la que afecta. Las notas de crédito entran al MVP por importación, para que los saldos cuadren. | P9, P11, P13, validación PA-10 |
+| RN-32 | Una nota de crédito de hasta B/. 100 la aprueba el supervisor de ventas o el gerente. La aprobación por monto queda para después del MVP. | P12, validación PA-10, validación PA-34 |
+| RN-33 | Una nota de crédito de más de B/. 100 la aprueba el gerente. La aprobación por monto queda para después del MVP. | P12, validación PA-10 |
 | RN-34 | Solo el gerente puede anular una factura o condonar un saldo. | P6, P10, P12 |
 | RN-35 | Una factura con error de monto o cliente se anula y se emite otra. Cómo se refleja en saldos e importación: ver PA-24. | P11 (PA-24) |
-| RN-36 | Si la entrega falla o el cliente rechaza el pedido, la factura queda emitida y el plazo corre igual. Quién la anula o ajusta: ver PA-22. | P11 (PA-22) |
-| RN-37 | La deuda se da por perdida solo cuando el gerente lo autoriza. Estado y efecto en reportes: ver PA-23. | P11 (PA-23) |
-| RN-38 | Una factura en disputa se congela hasta resolver el reclamo. Si el MVP necesita un marcador: ver PA-06. | P10, P13 (PA-06) |
+| RN-36 | Si la entrega falla o el cliente rechaza el pedido, la factura queda emitida y el plazo corre igual. El supervisor pide la anulación y solo el gerente anula. Mientras tanto la factura queda "en revisión" (RN-85). | P11, validación PA-22 |
+| RN-37 | La deuda se da por perdida solo cuando el gerente lo autoriza, con motivo. La factura pasa al estado "incobrable", sale de la cartera vencida normal y no se borra. El reporte aparte se define en RN-86. | P11, P24, validación PA-23 |
+| RN-38 | Una factura puede marcarse "en disputa" en el MVP, con motivo y registro de quién la marcó. La marcan Rosa, Luis o el supervisor. Una factura en disputa congela los recordatorios y el bloqueo para esa factura hasta resolver el reclamo. | P10, P13, validación PA-06 |
 | RN-39 | Una promesa de pago a más de 30 días la aprueba el gerente. | P12 |
+| RN-85 | Una factura con anulación pedida por el supervisor queda en estado "en revisión" hasta que el gerente decida. Mientras tanto se congela igual que una factura en disputa (RN-38). | validación PA-22 |
+| RN-86 | Las facturas "incobrables" van a un reporte aparte, pensado para auditoría y para el contador. | validación PA-23 |
 
 ### E. Escalamiento de cobranza y antigüedad
 
@@ -80,24 +83,28 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-41 | De 16 a 30 días de atraso: llamada del cobrador. Si el cliente promete pagar en una fecha, la promesa se registra. | P9 (paso 7), P27 (punto 10) |
 | RN-42 | De 31 a 60 días de atraso: el vendedor visita al cliente y el gerente se entera. | P9 (paso 7) |
 | RN-43 | A más de 60 días de atraso: carta formal firmada por el gerente. | P9 (paso 7) |
-| RN-44 | Si pasa de 90 días y es "mucho dinero", se evalúa con un abogado. Cuánto es "mucho dinero": ver PA-29. | P9 (paso 7) |
+| RN-44 | Una deuda de más de 90 días y de más de B/. 2,000 pasa a revisión de abogado. El monto es configurable. | P9 (paso 7), validación PA-29 |
 | RN-45 | Los tramos del escalamiento deben ser parámetros configurables por empresa. Sin confirmar con Carlos. | notas-tutor (P9, P11) |
 | RN-46 | La antigüedad de la deuda se clasifica en 0 a 15, 16 a 30, 31 a 60, 61 a 90 y más de 90 días. | P13 |
-| RN-47 | Cada cliente tiene un estado: al día, con mora, bloqueado o en disputa. | P13 (PA-06) |
+| RN-47 | Cada cliente tiene un estado: al día, con mora, bloqueado o en disputa. | P13, validación PA-06 |
 
 ### F. Recordatorios y mensajes de cobro
 
 | ID | Regla | Origen |
 |---|---|---|
-| RN-48 | Los recordatorios se envían antes y después del vencimiento (hoy no hay aviso previo). Cuántos días antes: ver PA-30. | P9, P27 (punto 9), notas-tutor (P9) |
-| RN-49 | Al inicio, Rosa revisa la lista de recordatorios antes de que salgan. Cuando funcione bien, los casos normales saldrán solos y solo los raros pasarán por revisión. Qué es un caso "raro" y cuándo se pasa a envío automático: ver PA-30. | P12, P27 (punto 9) |
-| RN-50 | El envío de recordatorios debe poder pausarse. Quién lo pausa: ver PA-35. | P8, P27 (punto 9) |
-| RN-51 | Los recordatorios salen solo entre las 8 a.m. y las 6 p.m., nunca en domingo, en hora de Panamá. Si se envían en feriados: ver PA-30. | P18, P22, P27 (punto 9) |
+| RN-48 | Los recordatorios se envían antes y después del vencimiento (hoy no hay aviso previo): 3 días antes, el día del vencimiento y, después, a 1, 7 y 15 días de atraso. Choca con el límite de RN-82: ver PA-39. | P9, P27 (punto 9), notas-tutor (P9), validación PA-30 (PA-39) |
+| RN-49 | Al inicio, Rosa revisa la lista de recordatorios antes de que salgan, y Luis si ella no está. Los casos "raros" siguen pasando por revisión: exentos, disputas, saldos de más de B/. 2,000 y clientes con promesa vigente. El resto pasa a envío automático cuando pase un mes sin ningún mensaje equivocado. Quién decide el paso: ver PA-40. | P12, P27 (punto 9), validación PA-30, validación PA-34 (PA-40) |
+| RN-50 | El envío de recordatorios debe poder pausarse. Lo pausan Rosa, Luis o el gerente. | P8, P27 (punto 9), validación PA-35 |
+| RN-51 | Los recordatorios salen solo entre las 8 a.m. y las 6 p.m., nunca en domingo ni en feriados (feriados según RN-07), en hora de Panamá. | P18, P22, P27 (punto 9), validación PA-30 |
 | RN-52 | El cobro debe ser respetuoso: sin mensajes de madrugada ni acoso. | P24 |
-| RN-53 | Hay clientes a los que no se les escribe con un mensaje frío. Quién mantiene esa lista, plantillas, límite de intentos y respuesta del cliente: ver PA-07 y PA-08. | P28 (punto 7), notas-tutor (semillas) (PA-07, PA-08) |
+| RN-53 | A los clientes exentos (unos 20 clientes antiguos y las cadenas, lista en RN-15) no se les envía mensaje automático: los llama Rosa. | P28 (punto 7), notas-tutor (semillas), validación PA-07, validación PA-08 |
 | RN-54 | Cada contacto debe tener consentimiento trazable para recibir mensajes. Sin confirmar con Carlos. Ver PA-15. | notas-tutor (semillas), PA-15 |
 | RN-55 | No se automatiza WhatsApp de una forma que pueda causar el bloqueo del número de la empresa. Ver PA-15. | P22, P28 (punto 8) (PA-15) |
 | RN-56 | Si la conexión oficial con WhatsApp se complica, el sistema arma la lista y el mensaje y Rosa los envía con un clic. Ver PA-15. | P27, notas-tutor (semillas) (PA-15) |
+| RN-81 | Los mensajes de cobro tratan al cliente de "usted", con tono respetuoso. | validación PA-08 |
+| RN-82 | Máximo un mensaje cada 3 días por cliente. Choca con el calendario de RN-48: ver PA-39. | validación PA-08 (PA-39) |
+| RN-83 | Si el cliente responde un mensaje, los envíos a ese cliente se pausan y Rosa lo atiende. | validación PA-08 |
+| RN-84 | Rosa redacta los textos de los mensajes y el gerente los aprueba. | validación PA-08 |
 
 ### G. Datos, auditoría, retención y privacidad
 
@@ -106,10 +113,10 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-57 | Queda registrado quién hizo cada cosa y cuándo (quién registró un pago, quién lo aplicó, quién cambió algo). | P6, P13, P27 (punto 11) |
 | RN-58 | El registro de auditoría solo lo ve el gerente. | P23, notas-tutor (semillas) |
 | RN-59 | En el día a día nadie borra nada: se anula o se inactiva y queda el rastro. | P15 |
-| RN-60 | El borrado real solo lo hace un administrador, a pedido del gerente y con una razón clara (por ejemplo, un requerimiento legal). Quién es el "administrador" (no es uno de los cinco roles): ver PA-31. | P15 |
+| RN-60 | El borrado real lo ejecuta el proveedor del sistema, a pedido del gerente por escrito y con una razón clara (por ejemplo, un requerimiento legal), y queda registrado. Ninguna persona de la distribuidora lo ejecuta. Pendiente: ver PA-31. | P15, validación PA-31 |
 | RN-61 | Los clientes que dejan de comprar se marcan como inactivos, no se borran. | P15 |
 | RN-62 | Facturas, pagos, notas de crédito y comprobantes se conservan mínimo 5 años, preferiblemente 7. Carlos no está seguro: ver L-05. | P15 |
-| RN-63 | El historial de gestiones (mensajes, llamadas, promesas) se conserva unos 2 o 3 años. Si son 2 o 3 años: ver PA-32. | P15 |
+| RN-63 | El historial de gestiones (mensajes, llamadas, promesas) se conserva 3 años, sujeto a lo que diga el abogado. Ver PA-32. | P15, validación PA-32 |
 | RN-64 | El registro de auditoría se conserva el mismo tiempo que los datos que audita. | P15 |
 | RN-65 | Qué hacer si un cliente pide borrar sus datos personales: Carlos no sabe: ver L-03. | P15 |
 | RN-66 | Si la empresa deja el servicio, recibe todos sus datos en un archivo abrible (Excel o CSV) y después se borran de los servidores. | P15 |
@@ -117,10 +124,11 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-68 | El sistema no guarda claves del banco ni números de tarjeta. | P23, notas-tutor (semillas) |
 | RN-69 | Los datos reales de clientes (nombres, teléfonos, saldos) no se envían a servicios de IA durante el desarrollo. | P22, notas-tutor (semillas) |
 | RN-70 | Los datos de cada empresa están completamente separados de los de las demás. | P19, P27 (punto 1) |
-| RN-71 | Las notas internas sobre un cliente no las pueden ver los clientes ni gente de fuera. Qué roles internos las ven: ver PA-33. | P23 |
-| RN-72 | Los comprobantes en foto (pueden traer cédula) tienen acceso restringido. Qué roles los abren: ver PA-33. | P23, notas-tutor (semillas) |
+| RN-71 | Las notas internas sobre un cliente las ven el gerente, el supervisor y los cobradores. El vendedor no las ve, ni los clientes ni gente de fuera. | P23, validación PA-33 |
+| RN-72 | Los comprobantes en foto (pueden traer cédula) tienen acceso restringido: los abren Luis, el gerente y quien lo subió. | P23, notas-tutor (semillas), validación PA-33 |
 | RN-73 | Un cliente nunca puede ver saldos o mensajes de otro cliente. | P23 |
-| RN-74 | Carlos pidió doble verificación al entrar para su usuario, porque ve todo. Carlos la ubica en segunda etapa: ver PA-12. | P25, P27 (PA-12) |
+| RN-74 | El usuario del gerente entra con doble verificación desde el MVP, porque ve todo. | P25, P27, validación PA-12 |
+| RN-87 | El sistema envía un respaldo diario de la cartera, protegido con contraseña y solo al correo del gerente. No se envía como Excel suelto. | validación PA-13 |
 
 ### H. Alcance, formato y migración
 
@@ -129,40 +137,51 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-75 | El sistema no reemplaza al sistema de facturación: lee de él y no escribe en él. No emite facturas, no hace contabilidad ni calcula impuestos. Cómo se lee (API o archivos): ver PA-14. | P13, P20, P22, P27 |
 | RN-76 | La interfaz está en español, con montos en balboas, fechas día/mes/año y hora de Panamá. | P22 |
 | RN-77 | Los valores de las reglas (días de mora, plazos, descuentos, horarios de mensajes) son parámetros configurables por empresa, no fijos en el código. | notas-tutor (P11, semillas), P19 |
-| RN-78 | Al arrancar, el saldo de cada cliente y el total deben cuadrar con el sistema de facturación. La fecha de corte es a inicio de mes, no en quincena. Frecuencia de actualización de facturas: ver PA-09. Qué trae el export de facturación: ver PA-14. | P14, P21 (PA-09, PA-14) |
+| RN-78 | Al arrancar, el saldo de cada cliente y el total deben cuadrar con el sistema de facturación. La fecha de corte es a inicio de mes, no en quincena. En el MVP las facturas se actualizan importando archivos 2 veces al día (8 a.m. y 1 p.m.). Qué trae el export de facturación: ver PA-14. | P14, P21, validación PA-09 (PA-14) |
 | RN-79 | Los clientes duplicados se resuelven antes de cargar los datos (Rosa y el supervisor). | P21, notas-tutor (semillas) |
 | RN-80 | El contador externo es de solo lectura y exportación: no modifica nada. | P6 |
+| RN-88 | Cuando haya conexión directa con facturación, las facturas nuevas deben aparecer en 15 a 30 minutos. | P18, validación PA-09 |
 
 ---
 
 ## 2. Matriz de roles y permisos
 
-Leyenda: "Sí" y "No" están dichos en las notas (la fuente va entre paréntesis). "No" por exclusividad significa que las notas designan a otro rol como único autorizado. "ver PA-xx" remite a una pregunta abierta. En la columna cobrador, Rosa y Luis se distinguen solo donde las notas lo hacen. El "administrador" de P15 no es una de las cinco columnas (ver RN-60 y PA-31).
+Leyenda: "Sí" y "No" están dichos en las notas o en la validación de Carlos (la fuente va entre paréntesis). "No, por exclusividad" significa que Carlos o las notas designan a otro rol como único autorizado. "No, no nombrado" significa que Carlos enumeró quién sí puede y no incluyó a ese rol; queda sin permiso hasta que Carlos diga otra cosa. "ver PA-xx" remite a una pregunta abierta. En la columna cobrador, Rosa y Luis se distinguen solo donde las notas o la validación lo hacen. El borrado real (P15) lo ejecuta el proveedor del sistema, que no es una de las cinco columnas (ver RN-60 y PA-31).
 
 | ID | Acción / permiso | Gerente | Supervisor | Vendedor | Cobrador | Contador |
 |---|---|---|---|---|---|---|
 | M-01 | Ver saldos, plazos, límites y estado de clientes | Sí, todos (P6, P23) | ver PA-25 (P6: todos los clientes; P23: cartera de su equipo) | Solo sus propios clientes (P6, P23) | Sí, toda la cartera vencida y lo necesario para cobrar (P6, P23) | Sí, solo lectura (P6, P23) |
-| M-02 | Ver tablero y reportes financieros (cartera total, vencido, proyección, antigüedad) | Sí (P6, P23) | Solo lo de ventas (P23); alcance exacto: ver PA-26 | No (P23 "los demás no") | ver PA-26 (P23 "los demás no" vs P13 reportes 3 y 4) | Sí (P23) |
-| M-03 | Exportar reportes a Excel | Sí (P11, P20) | ver PA-34 | ver PA-34 | ver PA-34 | Sí (P6) |
-| M-04 | Registrar gestiones de cobro (llamadas, mensajes, promesas) | ver PA-34 | ver PA-34 | ver PA-34 | Sí (P6) | No (P6) |
-| M-05 | Registrar un cobro en ruta (efectivo o cheque), queda pendiente de confirmar | ver PA-34 | ver PA-34 | Sí (P6); cómo entra al MVP: ver PA-11 | ver PA-34 | No (P6) |
-| M-06 | Confirmar cobros pendientes y aplicar pagos a facturas | ver PA-34 | ver PA-34 | No (P6, P12) | Solo Luis; Rosa no (P6, P12); ver PA-11 | No (P6) |
+| M-02 | Ver tablero y reportes financieros (cartera total, vencido, proyección, antigüedad) | Sí (P6, P23) | Solo lo de ventas: vencidos por vendedor, bloqueados y cartera de su equipo. No ve el tablero financiero ni la proyección (P23, validación PA-26) | No (P23 "los demás no") | Solo vencidos y pagos pendientes de confirmar; no ve los totales de la empresa (validación PA-26) | Sí (P23) |
+| M-03 | Exportar reportes a Excel | Sí (P11, P20) | Sí (validación PA-34) | No (validación PA-34) | Sí (validación PA-34) | Sí (P6) |
+| M-04 | Registrar gestiones de cobro (llamadas, mensajes, promesas) | Sí (validación PA-34) | Sí (validación PA-34) | Sí, de sus clientes (validación PA-34) | Sí (P6, validación PA-34) | No (P6) |
+| M-05 | Registrar un cobro en ruta (efectivo o cheque), queda pendiente de confirmar | Sí (validación PA-34) | No, no nombrado (validación PA-34) | Sí, en formulario simple sin foto (P6, validación PA-11) | Sí, Rosa y Luis (validación PA-34) | No (P6) |
+| M-06 | Confirmar cobros pendientes y aplicar pagos a facturas | Sí, de respaldo de Luis (validación PA-34) | No, no nombrado (validación PA-34) | No (P6, P12) | Solo Luis; Rosa no (P6, P12, validación PA-11) | No (P6) |
 | M-07 | Ver extractos bancarios | Sí (P23) | No, por exclusividad (P23) | No, por exclusividad (P23) | Solo Luis (P23) | No, por exclusividad (P23) |
-| M-08 | Anular una factura | Sí (P6) | No, por exclusividad (P12) | No, por exclusividad (P12) | No (P6) | No (P6) |
+| M-08 | Anular una factura | Sí (P6, validación PA-22) | No anula; puede pedir la anulación (M-31) (P12, validación PA-22) | No, por exclusividad (P12) | No (P6) | No (P6) |
 | M-09 | Condonar un saldo | Sí (P6) | No, por exclusividad (P12) | No, por exclusividad (P12) | No (P6) | No (P6) |
-| M-10 | Aprobar nota de crédito de hasta B/. 100 | ver PA-34 | Sí (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
-| M-11 | Aprobar nota de crédito de más de B/. 100 | Sí (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
+| M-10 | Aprobar nota de crédito de hasta B/. 100 | Sí (validación PA-34); aprobación por monto después del MVP (validación PA-10) | Sí (P12); aprobación por monto después del MVP (validación PA-10) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
+| M-11 | Aprobar nota de crédito de más de B/. 100 | Sí (P12); aprobación por monto después del MVP (validación PA-10) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
 | M-12 | Pasar un cliente nuevo a crédito y fijar su límite | Sí (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
 | M-13 | Subir el límite de crédito o cambiar el plazo de un cliente | Sí (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
 | M-14 | Autorizar una excepción de crédito (vender a un cliente bloqueado) | Sí, con promesa de pago por escrito (P12) | No (P6) | No, por exclusividad (P30) | No, por exclusividad (P30) | No, por exclusividad (P30) |
-| M-15 | Pedir una excepción de crédito | ver PA-34 | Sí (P6) | ver PA-34 | ver PA-34 | No (P6) |
-| M-16 | Mantener la lista de clientes exentos de bloqueo y de mensajes automáticos | Autoriza las exenciones (P30); quién la mantiene: ver PA-07 | ver PA-07 | ver PA-07 | ver PA-07 | ver PA-07 |
-| M-17 | Decidir qué hacer con un cliente tras un cheque devuelto | Sí (P12); si es automático: ver PA-27 | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
+| M-15 | Pedir una excepción de crédito | No, no nombrado (la autoriza, M-14) (validación PA-34) | Sí, la pide al gerente a solicitud del vendedor (P6, validación PA-34) | Sí, la pide al supervisor (validación PA-34) | No, no nombrado (validación PA-34) | No (P6) |
+| M-16 | Mantener la lista de clientes exentos de bloqueo y de mensajes automáticos | Sí, solo él, con motivo y fecha (P30, validación PA-07) | No, por exclusividad (validación PA-07) | No, por exclusividad (validación PA-07) | No, por exclusividad (validación PA-07) | No, por exclusividad (validación PA-07) |
+| M-17 | Decidir qué hacer con un cliente tras un cheque devuelto | Sí, confirma lo que propone el sistema (cargo y paso a contado) (P12, validación PA-27) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
 | M-18 | Aprobar una promesa de pago a más de 30 días | Sí (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) | No, por exclusividad (P12) |
-| M-19 | Configurar las reglas (por ejemplo, días de mora para bloquear) | Sí (P6) | No (P6) | ver PA-34 | ver PA-34 | No (P6) |
+| M-19 | Configurar las reglas (por ejemplo, días de mora para bloquear) | Sí, solo él (P6, validación PA-34) | No (P6) | No, por exclusividad (validación PA-34) | No, por exclusividad (validación PA-34) | No (P6) |
 | M-20 | Ver el registro de auditoría (quién hizo qué y cuándo) | Sí (P23) | No, por exclusividad (P23) | No, por exclusividad (P23) | No, por exclusividad (P23) | No, por exclusividad (P23) |
-| M-21 | Ver datos personales de clientes (teléfono, correo, cédula, RUC, dirección) | Sí (P6 "ve todo") | ver PA-25 | Solo los de su ruta (P23) | Sí (P23) | ver PA-34 |
-| M-22 | Abrir comprobantes en foto | ver PA-33 | ver PA-33 | ver PA-33 | ver PA-33 | ver PA-33 |
-| M-23 | Revisar y aprobar la lista de recordatorios antes del envío | ver PA-34 | ver PA-34 | ver PA-34 | Rosa sí (P12); Luis: ver PA-34 | ver PA-34 |
+| M-21 | Ver datos personales de clientes (teléfono, correo, cédula, RUC, dirección) | Sí (P6 "ve todo") | ver PA-25 | Solo los de su ruta (P23) | Sí (P23) | No (validación PA-34) |
+| M-22 | Abrir comprobantes en foto | Sí (validación PA-33) | Solo los que subió él (validación PA-33) | Solo los que subió él (validación PA-33) | Solo Luis, y los que haya subido el cobrador (validación PA-33) | No, por exclusividad (RN-80, validación PA-33) |
+| M-23 | Revisar y aprobar la lista de recordatorios antes del envío | No, no nombrado (validación PA-34) | No, no nombrado (validación PA-34) | No, no nombrado (validación PA-34) | Rosa sí (P12); Luis solo si Rosa no está (validación PA-34) | No, no nombrado (validación PA-34) |
 | M-24 | Autorizar el acceso del proveedor del sistema a datos de clientes | Sí (P23) | No, por exclusividad (P23) | No, por exclusividad (P23) | No, por exclusividad (P23) | No, por exclusividad (P23) |
-| M-25 | Borrado real de datos | No lo ejecuta; lo solicita a un administrador (P15) | ver PA-31 | No (P15) | No (P15) | ver PA-31 |
+| M-25 | Borrado real de datos | No lo ejecuta; lo pide por escrito al proveedor, que lo ejecuta y lo registra (P15, validación PA-31; ver PA-31) | No (ninguna persona de la distribuidora lo ejecuta, validación PA-31; ver PA-31) | No (P15) | No (P15) | No (ninguna persona de la distribuidora lo ejecuta, validación PA-31; ver PA-31) |
+| M-26 | Ver notas internas de un cliente | Sí (validación PA-33) | Sí (validación PA-33) | No (validación PA-33) | Sí (validación PA-33) | No, no nombrado (validación PA-33) |
+| M-27 | Pausar el envío de recordatorios | Sí (validación PA-35) | No, no nombrado (validación PA-35) | No, no nombrado (validación PA-35) | Sí, Rosa y Luis (validación PA-35) | No, no nombrado (validación PA-35) |
+| M-28 | Gestionar usuarios y roles | Sí, solo él (validación PA-35) | No, por exclusividad (validación PA-35) | No, por exclusividad (validación PA-35) | No, por exclusividad (validación PA-35) | No, por exclusividad (validación PA-35) |
+| M-29 | Importar clientes y facturas desde Excel | Sí (validación PA-35) | No, no nombrado (validación PA-35) | No, no nombrado (validación PA-35) | Sí, Rosa y Luis (validación PA-35) | No, no nombrado (validación PA-35) |
+| M-30 | Marcar una factura "en disputa" | No, no nombrado (validación PA-06) | Sí (validación PA-06) | No, no nombrado (validación PA-06) | Sí, Rosa y Luis (validación PA-06) | No, no nombrado (validación PA-06) |
+| M-31 | Pedir la anulación de una factura | No, no nombrado (él anula, M-08) (validación PA-22) | Sí (validación PA-22) | No, no nombrado (validación PA-22) | No, no nombrado (validación PA-22) | No, no nombrado (validación PA-22) |
+| M-32 | Autorizar que una deuda pase a "incobrable", con motivo | Sí, solo él (validación PA-23) | No, por exclusividad (validación PA-23) | No, por exclusividad (validación PA-23) | No, por exclusividad (validación PA-23) | No, por exclusividad (validación PA-23) |
+| M-33 | Registrar un cheque devuelto | No, no nombrado (confirma la consecuencia, M-17) (validación PA-04) | No, no nombrado (validación PA-04) | No, no nombrado (validación PA-04) | Solo Luis (validación PA-04) | No, no nombrado (validación PA-04) |
+| M-34 | Redactar los textos de los mensajes de cobro | No, no nombrado (los aprueba, M-35) (validación PA-08) | No, no nombrado (validación PA-08) | No, no nombrado (validación PA-08) | Solo Rosa (validación PA-08) | No, no nombrado (validación PA-08) |
+| M-35 | Aprobar los textos de los mensajes de cobro | Sí (validación PA-08) | No, no nombrado (validación PA-08) | No, no nombrado (validación PA-08) | No, no nombrado (validación PA-08) | No, no nombrado (validación PA-08) |
