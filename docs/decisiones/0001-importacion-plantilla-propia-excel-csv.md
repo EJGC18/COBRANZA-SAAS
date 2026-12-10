@@ -17,7 +17,11 @@ El sistema define su propio formato de importación (plantilla en Excel o CSV). 
 
 ## Motivo
 
-Emanuel decidió no depender de la API ni del export del proveedor. Los documentos no registran otro motivo.
+- La API y el export del proveedor son inciertos: Carlos no sabe si el sistema de facturación tiene API ni si se puede conectar con otro (P2, seguimiento 2), y el proveedor aún no respondió (PA-14).
+- Carlos acepta archivos de Excel: "si solo se puede con archivos de Excel, está bien" (P20) y aceptó importar archivos 2 veces al día en el MVP (PA-09, RN-78).
+- Carlos teme que el proveedor no colabore o cambie el formato y todo se detenga (P28, punto 5). Una plantilla propia no depende de ese formato.
+- Cada empresa del producto multiempresa tiene su propio sistema de facturación, y algunas facturan desde una hoja de cálculo (P19). Una plantilla común sirve a todas.
+- El sistema lee de facturación y no escribe en él (RN-75).
 
 ## Consecuencias
 
@@ -27,3 +31,8 @@ Emanuel decidió no depender de la API ni del export del proveedor. Los document
 - PA-24 (facturas anuladas) sigue abierta: depende de que el proveedor diga si su reporte trae el estado "anulada".
 - Pendiente: los campos concretos de la plantilla no están definidos. Si la factura se identifica por CUFE queda en L-06 de `docs/investigacion-legal.md`.
 - RN-88 (15 a 30 minutos con conexión directa) no cambia.
+
+## Historial
+
+- 2026-12-10: decisión registrada (aceptada).
+- 2026-12-10: se completó el motivo con lo que dicen los documentos.

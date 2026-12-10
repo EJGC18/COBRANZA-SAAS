@@ -17,10 +17,19 @@ En la etapa 2 solo se sube el extracto bancario. No hay API bancaria.
 
 ## Motivo
 
-Emanuel decidió esto. Los documentos no registran otro motivo.
+- El banco es de la etapa 2: subir el extracto con sugerencias de factura "puede esperar", y la conexión directa con el banco es "para más adelante" (P27, P29).
+- No se sabe si el banco ofrece conexión directa: Carlos no lo sabe (P20 punto 3) y su ejecutivo aún no respondió (PA-18).
+- Hoy Luis descarga el extracto en PDF o Excel, y Carlos dijo que subir ese archivo ya sería una gran ayuda (P14, P20 punto 3).
+- El sistema no guarda claves del banco ni números de tarjeta (RN-68, P23).
 
 ## Consecuencias
 
 - PA-18 pasa a "Resueltas".
 - Se agrega RN-91 con esta regla.
-- Pendiente: la parte de PA-18 sobre cómo aparecen los pagos de Yappy en el extracto no queda respondida por esta decisión. Tampoco se define quién sube el extracto ni en qué formato.
+- Pendiente: la parte de PA-18 sobre cómo aparecen los pagos de Yappy en el extracto no queda respondida por esta decisión. Tampoco se define el formato del extracto. Quién lo sube lo indicó Emanuel el 2026-12-10: solo Luis y el gerente (M-41, M-07, RN-91), sin confirmar con Carlos.
+
+## Historial
+
+- 2026-12-10: decisión registrada (aceptada).
+- 2026-12-10: se completó el motivo con lo que dicen los documentos.
+- 2026-12-10: indicación de Emanuel sobre quién sube y quién ve el extracto (M-41, M-07).

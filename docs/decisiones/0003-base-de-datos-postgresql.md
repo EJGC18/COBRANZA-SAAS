@@ -17,10 +17,18 @@ La base de datos es PostgreSQL. La región del servidor queda por definir con la
 
 ## Motivo
 
-Emanuel decidió el motor. Los documentos no registran otro motivo.
+- Carlos prefiere tecnologías comunes y bien documentadas, para poder conseguir a otro programador si Emanuel no sigue (P22, P28 punto 3, decisión 0005).
+- Los datos de cada empresa deben estar completamente separados (RN-70, P19) y toda tabla y consulta lleva `tenant_id` (reglas del proyecto). Hace falta un motor de base de datos que lo permita.
+- Carlos no puede perder ningún pago registrado si el sistema se cae (P18).
+- Por qué PostgreSQL y no otro motor: es un motor relacional de código abierto, de uso común y con transacciones, que encaja con lo anterior (motivo técnico propuesto; Emanuel lo confirma).
 
 ## Consecuencias
 
 - PA-16 no se cierra: se reescribe para preguntar solo por la región del servidor, según L-04.
 - Se agrega RN-94 (candidata a RNF): Carlos debe poder saber dónde están sus datos. La región concreta queda pendiente en PA-16.
 - Pendiente: región y proveedor de alojamiento.
+
+## Historial
+
+- 2026-12-10: decisión registrada (aceptada).
+- 2026-12-10: se completó el motivo. La razón de elegir PostgreSQL es un motivo técnico propuesto, pendiente de confirmar por Emanuel.

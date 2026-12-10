@@ -108,3 +108,17 @@ PA-37 y PA-40: confirmo
 
 PA-37: no cobro recargos, así que no lo he definido. Que sea un parámetro apagado, con porcentaje y base. Cuando decida cobrarlo, te digo.
 PA-40: sí, un interruptor que solo yo cambio. El criterio es un mes sin ningún mensaje equivocado.
+
+---
+
+## Tercera ronda
+
+Fecha: 2026-12-10
+
+Fuente: respuesta de Carlos Mendoza a PA-24, PA-25, PA-16, PA-32 y a las dos preguntas nuevas: PA-41 (mensaje equivocado) y PA-42 (domingo o feriado en los recordatorios). El texto se transcribe sin cambios.
+
+PA-25: los "contactos" son los datos de los clientes (teléfono, correo, persona de contacto), no de los vendedores. El supervisor ve los clientes de los vendedores a su cargo, que hoy son todos. Si algún día hay otro supervisor, cada uno ve solo los de sus vendedores.
+PA-24: si el reporte de facturación trae la factura como anulada, que el sistema la marque con saldo cero y deje el historial. Si no trae el estado, la marco yo a mano. Al proveedor le pregunto si el reporte incluye las anuladas.
+Mensaje equivocado (nueva): lo puede reportar Rosa, Luis, el supervisor o el vendedor al que reclaman. Rosa o Luis lo registran con motivo (cliente equivocado, ya pagado, monto mal). Queda en el historial del cliente, y yo veo el conteo del mes.
+Domingo o feriado (nueva): se corre al siguiente día hábil, siempre que queden al menos 3 días desde el último mensaje. Si no, se omite.
+PA-16 y PA-32: no son mías. Las ve el abogado y tú.
