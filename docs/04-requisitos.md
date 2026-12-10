@@ -5,6 +5,7 @@ Fuente: `docs/03-notas-entrevista.md` (Carlos Mendoza) y, desde 2026-12-10, `doc
 Convenciones:
 - Origen "P10" = respuesta del cliente a la pregunta 10 de las notas de entrevista.
 - Origen "validación PA-xx" = respuesta de Carlos a esa pregunta abierta, en `docs/05-respuestas-validacion-carlos.md`. La pregunta ya está en "Resueltas" de `docs/preguntas-abiertas.md`.
+- Origen "decisión NNNN" = decisión de Emanuel registrada en `docs/decisiones/`.
 - "ver PA-xx" = el dato falta o es ambiguo y está registrado como pregunta abierta en `docs/preguntas-abiertas.md`. No se decide aquí.
 - "ver L-xx" = duda legal registrada en `docs/investigacion-legal.md`. No se decide aquí.
 
@@ -24,10 +25,11 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-04 | Solo el gerente aprueba pasar a un cliente nuevo a crédito y fijar su límite. | P10, P12 |
 | RN-05 | Solo el gerente aprueba subir el límite de crédito o cambiar el plazo de un cliente. | P12 |
 | RN-06 | El plazo corre desde la fecha de entrega firmada. Si no hay fecha de entrega cargada, se usa la fecha de la factura. | P10, validación PA-01 |
-| RN-07 | Si el vencimiento cae en domingo o feriado, se cobra el siguiente día hábil. Calendario de feriados: ver PA-17. | P10 (PA-17) |
+| RN-07 | Si el vencimiento cae en domingo o feriado, se cobra el siguiente día hábil. Los feriados son los nacionales más las fechas propias que agregue el gerente (RN-89). | P10, validación PA-17 |
 | RN-08 | El plazo se asigna por cliente (15, 30, 45 o 60 días) y entra al MVP. Los clientes grandes (cadenas) tienen términos negociados de 45 o 60 días. En diciembre el gerente cambia a mano el plazo de los clientes buenos. | P10, P27, validación PA-05 |
 | RN-09 | A algunos clientes grandes se les da 2% de descuento por pronto pago si pagan dentro de los primeros 8 días. El pronto pago y los términos de cadena quedan para después del MVP. | P10, P27, validación PA-05 |
 | RN-10 | Los recargos por mora existen "de palabra" pero nunca se cobran. El sistema podrá calcular y mostrar el recargo solo al gerente, y nunca lo cobra por sí solo. Esta función sale del MVP y queda apagada. Tasa y base de cálculo: ver PA-37. | P10, validación PA-02 |
+| RN-89 | El gerente puede agregar fechas propias al calendario de feriados, además de los feriados nacionales. Estas fechas se tratan como feriado para el vencimiento de RN-07. | validación PA-17 |
 
 ### B. Bloqueo de ventas y excepciones
 
@@ -56,6 +58,7 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-26 | Un pago aplicado puede revertirse con motivo y con rastro en la auditoría. Sin confirmar con Carlos. Para cheque devuelto, ver RN-29. | notas-tutor (P30), validación PA-04 |
 | RN-27 | Un pago que no se puede identificar se guarda con el estado "sin identificar". No cambia el estado de ningún cliente. Luis lo ve en una lista y, si pasa de 5 días, se avisa al gerente. Quién avisa, Luis o el sistema: ver PA-38. | P11, validación PA-03 (PA-38) |
 | RN-28 | Un pago de más o duplicado se deja como saldo a favor. El saldo a favor entra al MVP y se ve en pantalla. Luis lo aplica a mano y el sistema le sugiere la factura. | P11, validación PA-21 |
+| RN-91 | En la etapa 2 los pagos bancarios se incorporan subiendo el extracto bancario. No hay conexión por API con el banco. | decisión 0004 |
 | RN-29 | Si un cheque rebota, Luis lo registra. El sistema reabre la factura y propone el cargo por cheque devuelto, de B/. 25 (configurable), y el paso del cliente a pagar de contado. El gerente confirma. | P10, P11, P30, validación PA-04, validación PA-27 |
 | RN-30 | El gerente confirma qué hacer con el cliente tras un cheque devuelto (cargo y paso a contado). El sistema propone, no lo aplica solo. | P12, validación PA-27 |
 
@@ -93,14 +96,14 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | ID | Regla | Origen |
 |---|---|---|
 | RN-48 | Los recordatorios se envían antes y después del vencimiento (hoy no hay aviso previo): 3 días antes, el día del vencimiento y, después, a 1, 7 y 15 días de atraso. Choca con el límite de RN-82: ver PA-39. | P9, P27 (punto 9), notas-tutor (P9), validación PA-30 (PA-39) |
-| RN-49 | Al inicio, Rosa revisa la lista de recordatorios antes de que salgan, y Luis si ella no está. Los casos "raros" siguen pasando por revisión: exentos, disputas, saldos de más de B/. 2,000 y clientes con promesa vigente. El resto pasa a envío automático cuando pase un mes sin ningún mensaje equivocado. Quién decide el paso: ver PA-40. | P12, P27 (punto 9), validación PA-30, validación PA-34 (PA-40) |
+| RN-49 | Al inicio, Rosa revisa la lista de recordatorios antes de que salgan, y Luis si ella no está. Los casos "raros" siguen pasando por revisión: exentos, disputas, saldos de más de B/. 2,000 y clientes con promesa vigente. El resto pasa a envío automático cuando pase un mes sin ningún mensaje equivocado. En el MVP el envío por WhatsApp lo hace Rosa (RN-56); el paso a automático depende de que se adopte la API oficial (decisión 0002). Quién decide el paso: ver PA-40. | P12, P27 (punto 9), validación PA-30, validación PA-34 (PA-40) |
 | RN-50 | El envío de recordatorios debe poder pausarse. Lo pausan Rosa, Luis o el gerente. | P8, P27 (punto 9), validación PA-35 |
 | RN-51 | Los recordatorios salen solo entre las 8 a.m. y las 6 p.m., nunca en domingo ni en feriados (feriados según RN-07), en hora de Panamá. | P18, P22, P27 (punto 9), validación PA-30 |
 | RN-52 | El cobro debe ser respetuoso: sin mensajes de madrugada ni acoso. | P24 |
 | RN-53 | A los clientes exentos (unos 20 clientes antiguos y las cadenas, lista en RN-15) no se les envía mensaje automático: los llama Rosa. | P28 (punto 7), notas-tutor (semillas), validación PA-07, validación PA-08 |
-| RN-54 | Cada contacto debe tener consentimiento trazable para recibir mensajes. Sin confirmar con Carlos. Ver PA-15. | notas-tutor (semillas), PA-15 |
-| RN-55 | No se automatiza WhatsApp de una forma que pueda causar el bloqueo del número de la empresa. Ver PA-15. | P22, P28 (punto 8) (PA-15) |
-| RN-56 | Si la conexión oficial con WhatsApp se complica, el sistema arma la lista y el mensaje y Rosa los envía con un clic. Ver PA-15. | P27, notas-tutor (semillas) (PA-15) |
+| RN-54 | Cada contacto debe tener consentimiento trazable para recibir mensajes. Sin confirmar con Carlos. Cómo debe ser el consentimiento: ver L-02. | notas-tutor (semillas) |
+| RN-55 | No se automatiza WhatsApp de una forma que pueda causar el bloqueo del número de la empresa. Reglas de la plataforma oficial: ver L-08. | P22, P28 (punto 8), decisión 0002 |
+| RN-56 | En el MVP el envío por WhatsApp es semiautomático: el sistema arma la lista y el mensaje y Rosa los envía con un clic. La API oficial (WhatsApp Business Platform) se investiga después. | P27, notas-tutor (semillas), decisión 0002 |
 | RN-81 | Los mensajes de cobro tratan al cliente de "usted", con tono respetuoso. | validación PA-08 |
 | RN-82 | Máximo un mensaje cada 3 días por cliente. Choca con el calendario de RN-48: ver PA-39. | validación PA-08 (PA-39) |
 | RN-83 | Si el cliente responde un mensaje, los envíos a ese cliente se pausan y Rosa lo atiende. | validación PA-08 |
@@ -129,24 +132,28 @@ Este documento aún no incluye requisitos funcionales, no funcionales ni histori
 | RN-73 | Un cliente nunca puede ver saldos o mensajes de otro cliente. | P23 |
 | RN-74 | El usuario del gerente entra con doble verificación desde el MVP, porque ve todo. | P25, P27, validación PA-12 |
 | RN-87 | El sistema envía un respaldo diario de la cartera, protegido con contraseña y solo al correo del gerente. No se envía como Excel suelto. | validación PA-13 |
+| RN-94 | (candidata a RNF) Carlos debe poder saber dónde están alojados sus datos. La región del servidor está pendiente: ver PA-16. La base de datos es PostgreSQL. | validación PA-16, decisión 0003 (PA-16) |
 
 ### H. Alcance, formato y migración
 
 | ID | Regla | Origen |
 |---|---|---|
-| RN-75 | El sistema no reemplaza al sistema de facturación: lee de él y no escribe en él. No emite facturas, no hace contabilidad ni calcula impuestos. Cómo se lee (API o archivos): ver PA-14. | P13, P20, P22, P27 |
+| RN-75 | El sistema no reemplaza al sistema de facturación: lee de él y no escribe en él. No emite facturas, no hace contabilidad ni calcula impuestos. Se lee mediante la plantilla de importación propia (RN-90). | P13, P20, P22, P27, decisión 0001 |
 | RN-76 | La interfaz está en español, con montos en balboas, fechas día/mes/año y hora de Panamá. | P22 |
 | RN-77 | Los valores de las reglas (días de mora, plazos, descuentos, horarios de mensajes) son parámetros configurables por empresa, no fijos en el código. | notas-tutor (P11, semillas), P19 |
-| RN-78 | Al arrancar, el saldo de cada cliente y el total deben cuadrar con el sistema de facturación. La fecha de corte es a inicio de mes, no en quincena. En el MVP las facturas se actualizan importando archivos 2 veces al día (8 a.m. y 1 p.m.). Qué trae el export de facturación: ver PA-14. | P14, P21, validación PA-09 (PA-14) |
+| RN-78 | Al arrancar, el saldo de cada cliente y el total deben cuadrar con el sistema de facturación. La fecha de corte es a inicio de mes, no en quincena. En el MVP las facturas se actualizan importando archivos 2 veces al día (8 a.m. y 1 p.m.). Los archivos siguen la plantilla propia (RN-90). | P14, P21, validación PA-09, decisión 0001 |
 | RN-79 | Los clientes duplicados se resuelven antes de cargar los datos (Rosa y el supervisor). | P21, notas-tutor (semillas) |
 | RN-80 | El contador externo es de solo lectura y exportación: no modifica nada. | P6 |
 | RN-88 | Cuando haya conexión directa con facturación, las facturas nuevas deben aparecer en 15 a 30 minutos. | P18, validación PA-09 |
+| RN-90 | La importación usa una plantilla propia del sistema, en Excel o CSV. No depende de la API ni del export del proveedor de facturación. | decisión 0001 |
+| RN-92 | (candidata a RNF) Si el sistema se cae en horario normal, la respuesta del proveedor es en 4 horas; en quincena, en 1 hora. Con aviso el mismo día. Carlos pidió que quede por escrito. | validación PA-19 |
+| RN-93 | (candidata a RNF o contrato) Si Emanuel no sigue con el proyecto, Carlos puede acceder al código o a una copia. | validación PA-20, decisión 0005 |
 
 ---
 
 ## 2. Matriz de roles y permisos
 
-Leyenda: "Sí" y "No" están dichos en las notas o en la validación de Carlos (la fuente va entre paréntesis). "No, por exclusividad" significa que Carlos o las notas designan a otro rol como único autorizado. "No, no nombrado" significa que Carlos enumeró quién sí puede y no incluyó a ese rol; queda sin permiso hasta que Carlos diga otra cosa. "ver PA-xx" remite a una pregunta abierta. En la columna cobrador, Rosa y Luis se distinguen solo donde las notas o la validación lo hacen. El borrado real (P15) lo ejecuta el proveedor del sistema, que no es una de las cinco columnas (ver RN-60 y PA-31).
+Leyenda: "Sí" y "No" están dichos en las notas o en la validación de Carlos (la fuente va entre paréntesis). "No, por exclusividad" significa que Carlos o las notas designan a otro rol como único autorizado. "No, no nombrado" significa que Carlos enumeró quién sí puede y no incluyó a ese rol; queda sin permiso hasta que Carlos diga otra cosa. Este criterio está respaldado por la decisión 0006 (`docs/decisiones/0006-permisos-denegar-por-defecto.md`). "ver PA-xx" remite a una pregunta abierta. En la columna cobrador, Rosa y Luis se distinguen solo donde las notas o la validación lo hacen. El borrado real (P15) lo ejecuta el proveedor del sistema, que no es una de las cinco columnas (ver RN-60 y PA-31).
 
 | ID | Acción / permiso | Gerente | Supervisor | Vendedor | Cobrador | Contador |
 |---|---|---|---|---|---|---|
@@ -178,7 +185,7 @@ Leyenda: "Sí" y "No" están dichos en las notas o en la validación de Carlos (
 | M-26 | Ver notas internas de un cliente | Sí (validación PA-33) | Sí (validación PA-33) | No (validación PA-33) | Sí (validación PA-33) | No, no nombrado (validación PA-33) |
 | M-27 | Pausar el envío de recordatorios | Sí (validación PA-35) | No, no nombrado (validación PA-35) | No, no nombrado (validación PA-35) | Sí, Rosa y Luis (validación PA-35) | No, no nombrado (validación PA-35) |
 | M-28 | Gestionar usuarios y roles | Sí, solo él (validación PA-35) | No, por exclusividad (validación PA-35) | No, por exclusividad (validación PA-35) | No, por exclusividad (validación PA-35) | No, por exclusividad (validación PA-35) |
-| M-29 | Importar clientes y facturas desde Excel | Sí (validación PA-35) | No, no nombrado (validación PA-35) | No, no nombrado (validación PA-35) | Sí, Rosa y Luis (validación PA-35) | No, no nombrado (validación PA-35) |
+| M-29 | Importar clientes y facturas desde la plantilla Excel o CSV (decisión 0001) | Sí (validación PA-35) | No, no nombrado (validación PA-35) | No, no nombrado (validación PA-35) | Sí, Rosa y Luis (validación PA-35) | No, no nombrado (validación PA-35) |
 | M-30 | Marcar una factura "en disputa" | No, no nombrado (validación PA-06) | Sí (validación PA-06) | No, no nombrado (validación PA-06) | Sí, Rosa y Luis (validación PA-06) | No, no nombrado (validación PA-06) |
 | M-31 | Pedir la anulación de una factura | No, no nombrado (él anula, M-08) (validación PA-22) | Sí (validación PA-22) | No, no nombrado (validación PA-22) | No, no nombrado (validación PA-22) | No, no nombrado (validación PA-22) |
 | M-32 | Autorizar que una deuda pase a "incobrable", con motivo | Sí, solo él (validación PA-23) | No, por exclusividad (validación PA-23) | No, por exclusividad (validación PA-23) | No, por exclusividad (validación PA-23) | No, por exclusividad (validación PA-23) |

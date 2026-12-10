@@ -31,15 +31,9 @@ Cosas que no se pueden decidir con la información actual. Regla del proyecto: n
 
 | ID | Pregunta | A quién / cómo | Decide | Bloquea | Estado |
 |---|---|---|---|---|---|
-| PA-14 | ¿El sistema de facturación tiene API o exportaciones programables? ¿El export trae el CUFE? ¿Qué formato y qué campos? | Proveedor de facturación | Proveedor | RN-75, RN-78 | Abierta |
-| PA-15 | ¿Existe forma oficial de enviar WhatsApp automáticos (WhatsApp Business Platform)? Reglas, costos y consentimiento. | Agente `investigador` | Emanuel, abogado | RN-54, RN-55, RN-56 | Abierta |
-| PA-16 | ¿Dónde se aloja la información? Carlos pidió saber dónde están sus datos. Implicaciones de alojar fuera de Panamá. | Decisión de arquitectura + `docs/investigacion-legal.md` | Emanuel, abogado | Ninguna RN todavía | Abierta |
-| PA-17 | Calendario de feriados de Panamá para vencimientos (si cae en domingo o feriado, pasa al siguiente día hábil). | Investigar y hacerlo configurable | Emanuel | RN-07 | Abierta |
-| PA-18 | ¿El banco ofrece conexión directa o solo extractos PDF/Excel? ¿Cómo aparecen los pagos de Yappy? | Banco de Carlos (etapa 2) | Carlos | Ninguna RN todavía (etapa 2) | Abierta |
-| PA-19 | Acuerdo de nivel de servicio (SLA): tiempos de respuesta, aviso de incidentes, soporte. Carlos pidió que quede por escrito. | Carlos + contrato | Carlos, Emanuel | Ninguna RN todavía | Abierta |
-| PA-20 | Cómo reducir la dependencia de una sola persona: documentación, tecnologías comunes, acceso al repositorio. | Decisión de proyecto (`docs/decisiones/`) | Emanuel | Ninguna RN todavía | Abierta |
+| PA-16 | ¿En qué región se aloja el servidor (dentro o fuera de Panamá)? Depende de lo que establezca la investigación legal sobre la transferencia transfronteriza de datos personales (L-04). Carlos pidió saber dónde quedan sus datos. La base de datos ya se decidió: PostgreSQL (`docs/decisiones/0003-base-de-datos-postgresql.md`). | `docs/investigacion-legal.md` (L-04) | Abogado (L-04), Emanuel | RN-94 | Abierta |
 
-Las preguntas legales (retención, borrado de datos, consentimiento, CUFE) están en `docs/investigacion-legal.md`. De ellas dependen RN-62 (L-05) y RN-65 (L-03).
+Las preguntas legales (retención, borrado de datos, consentimiento, CUFE) están en `docs/investigacion-legal.md`. De ellas dependen RN-54 (L-02), RN-62 (L-05) y RN-65 (L-03).
 
 ## Entrevistas pendientes
 
@@ -75,6 +69,12 @@ Fuente de las respuestas con fecha 2026-12-10: `docs/05-respuestas-validacion-ca
 | PA-11 | El vendedor registra el cobro en un formulario simple, sin foto. Luis lo confirma. La foto queda para después (comprobante sin foto: ver PA-36). | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-24, M-05, M-06 |
 | PA-12 | Se adelanta: doble verificación para el usuario del gerente en el MVP. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-74 |
 | PA-13 | Quiere el respaldo diario, con contraseña y solo a su correo. No quiere un Excel suelto que pueda reenviarse. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-87 |
+| PA-14 | El sistema define su propia plantilla de importación (Excel o CSV) y no depende de la API ni del export del proveedor de facturación. PA-24 sigue abierta: depende de que el proveedor diga si su reporte trae el estado "anulada". | 2026-12-10 | `docs/decisiones/0001-importacion-plantilla-propia-excel-csv.md` | RN-75, RN-78, RN-90, M-29 |
+| PA-15 | En el MVP el WhatsApp es semiautomático: el sistema arma la lista y el mensaje y Rosa envía. La API oficial (WhatsApp Business Platform) se investiga después. El consentimiento de los contactos (RN-54) queda pendiente en L-02 de `docs/investigacion-legal.md`. | 2026-12-10 | `docs/decisiones/0002-whatsapp-semiautomatico-mvp.md` | RN-49, RN-54, RN-55, RN-56 |
+| PA-17 | Feriados nacionales, y el gerente puede agregar fechas propias. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-07, RN-89 |
+| PA-18 | En la etapa 2 solo se sube el extracto bancario, sin API bancaria. | 2026-12-10 | `docs/decisiones/0004-banco-solo-extracto-etapa-2.md` | RN-91 |
+| PA-19 | Caída en horario normal: respuesta en 4 horas. En quincena: respuesta en 1 hora. Aviso el mismo día. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-92 |
+| PA-20 | Continuidad: README, registro de decisiones, pruebas, comentarios que explican el porqué, y acceso de Carlos al repositorio o a una copia del código. | 2026-12-10 | `docs/decisiones/0005-continuidad-del-proyecto.md` | RN-93 |
 | PA-21 | El saldo a favor entra al MVP y se ve en pantalla. Luis lo aplica a mano y el sistema le sugiere la factura. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-22, RN-28 |
 | PA-22 | El supervisor pide la anulación y solo el gerente anula. Mientras tanto la factura queda "en revisión", congelada como una disputa. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-36, RN-85, M-08, M-31 |
 | PA-23 | Estado "incobrable", solo el gerente lo autoriza, con motivo. Sale de la cartera vencida normal y va a un reporte aparte para auditoría y contador. No se borra. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md` | RN-37, RN-86, M-32 |
