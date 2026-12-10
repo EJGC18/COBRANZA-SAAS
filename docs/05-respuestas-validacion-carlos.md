@@ -1,0 +1,71 @@
+# Respuestas de validación de Carlos
+
+Fecha: 2026-12-10
+
+Fuente: respuesta de Carlos Mendoza a las preguntas abiertas PA-01 a PA-35 de `docs/preguntas-abiertas.md`. El texto se transcribe sin cambios.
+
+---
+
+Las respondo por grupos. Donde no sé, te digo a quién preguntar.
+
+Reglas de plazo y cobro
+
+PA-01: el plazo corre desde la entrega firmada. Si no hay fecha de entrega cargada, se usa la de la factura.
+PA-02: que calcule y muestre el recargo solo para mí, pero que nunca lo cobre solo. Sale del MVP y queda apagado.
+PA-05: plazo por cliente (15, 30, 45 o 60) sí entra al MVP. En diciembre cambio el plazo a mano. Pronto pago y términos de cadena quedan para después.
+PA-28: son exactamente 3 compras de contado pagadas. Límite bajo: B/. 500. "Buen historial": más de 1 año sin atrasos de más de 15 días. Lo de "dos meses de compras" lo calcula el sistema como sugerencia y yo apruebo.
+PA-29: deuda de más de 90 días y de más de B/. 2,000 pasa a revisión de abogado. Que el monto sea configurable.
+
+Casos especiales
+
+PA-03: sí, estado "sin identificar". El pago no cambia el estado de ningún cliente. Luis lo ve en una lista y, si pasa de 5 días, me avisa.
+PA-21: el saldo a favor entra al MVP y se ve en pantalla. Luis lo aplica a mano y el sistema le sugiere la factura.
+PA-22: el supervisor pide la anulación y solo yo anulo. Mientras tanto la factura queda "en revisión", congelada como una disputa.
+PA-23: estado "incobrable", solo yo lo autorizo, con motivo. Sale de la cartera vencida normal y va a un reporte aparte para auditoría y contador. No se borra.
+PA-24: si el reporte de facturación trae el estado anulada, que el sistema la marque con saldo cero. Si no lo trae, solo yo la marco. Eso se lo pregunto al proveedor.
+PA-04 y PA-27: cargo por cheque devuelto de B/. 25, configurable. Luis lo registra. El sistema reabre la factura y propone el cargo y el paso a contado, y yo confirmo.
+PA-06: sí, un marcador "en disputa" en el MVP, con motivo y quién lo puso. Lo ponen Rosa, Luis o el supervisor. Congela recordatorios y bloqueo para esa factura.
+
+Recordatorios
+
+PA-07: solo yo mantengo la lista de exentos, con motivo y fecha. Mis 20 clientes antiguos y las cadenas no reciben mensaje automático: los llama Rosa.
+PA-08: trato de "usted", tono respetuoso. Máximo un mensaje cada 3 días por cliente. Si el cliente responde, se pausa y Rosa lo atiende. Rosa redacta los textos y yo los apruebo.
+PA-30: aviso 3 días antes y el día del vencimiento. Después, a 1, 7 y 15 días de atraso. Casos "raros": exentos, disputas, saldos de más de B/. 2,000 y clientes con promesa vigente. Paso a automático cuando pase un mes sin ningún mensaje equivocado. Nada en feriados ni domingos.
+PA-35: pausar: Rosa, Luis o yo. Gestionar usuarios y roles: yo. Importar desde Excel: Rosa, Luis o yo.
+
+Permisos
+
+PA-25: el supervisor ve a todos los vendedores de su equipo (hoy son todos) y sus datos de contacto, sin cédulas.
+PA-26: "lo de ventas" son vencidos por vendedor, bloqueados y cartera de su equipo. No ve mi tablero financiero ni la proyección. Los cobradores ven vencidos y pagos pendientes, pero no los totales de la empresa.
+PA-33: notas internas: yo, supervisor y cobradores. El vendedor no las ve. Comprobantes: Luis, yo y quien lo subió.
+PA-34:
+Exportar a Excel: supervisor y cobradores. Vendedor no.
+Registrar gestiones: cobradores, vendedores (sus clientes), supervisor y yo.
+Cobro en ruta: vendedor, Rosa, Luis y yo.
+Confirmar y aplicar pagos: solo Luis (y yo de respaldo).
+Nota de crédito hasta B/. 100: supervisor y yo.
+Excepción de crédito: el vendedor la pide al supervisor, y este me la eleva.
+Configurar reglas: solo yo.
+Datos personales: el contador no los ve.
+Revisar la lista de recordatorios: Rosa, y Luis si ella no está.
+
+Datos y borrado
+
+PA-31: el borrado real lo hace el proveedor, a pedido mío por escrito, y queda registrado. Ninguna persona mía lo ejecuta.
+PA-32: historial de gestiones 3 años. Si el abogado dice otra cosa, se ajusta.
+
+Tus contradicciones
+
+PA-09: en el MVP acepto importar archivos 2 veces al día (8 a.m. y 1 p.m.). Los 15 a 30 minutos los exijo cuando haya conexión directa.
+PA-10: las notas de crédito entran al MVP por importación, para que los saldos cuadren. Marcarlas bien con aprobación por monto queda para después.
+PA-11: el vendedor registra el cobro en un formulario simple, sin foto. Luis lo confirma. La foto queda para después.
+PA-12: adelántala. Doble verificación para mi usuario en el MVP.
+PA-13: quiero el respaldo diario, pero con contraseña y solo a mi correo. No quiero un Excel suelto que pueda reenviarse.
+
+Esto no lo sé yo
+
+PA-14 (API de facturación) y PA-24 (anuladas): le pregunto al proveedor.
+PA-18 (banco): se lo pregunto a mi ejecutivo.
+PA-15, PA-16, PA-20: son tuyas. Solo te pido saber dónde quedan mis datos y poder acceder al código o a una copia si no sigues.
+PA-17: feriados nacionales, y que yo pueda agregar fechas propias.
+PA-19: caída en horario normal, respuesta en 4 horas. En quincena, en 1 hora. Aviso el mismo día.
