@@ -69,3 +69,42 @@ PA-18 (banco): se lo pregunto a mi ejecutivo.
 PA-15, PA-16, PA-20: son tuyas. Solo te pido saber dónde quedan mis datos y poder acceder al código o a una copia si no sigues.
 PA-17: feriados nacionales, y que yo pueda agregar fechas propias.
 PA-19: caída en horario normal, respuesta en 4 horas. En quincena, en 1 hora. Aviso el mismo día.
+
+---
+
+## Segunda ronda
+
+Fecha: 2026-12-10
+
+Fuente: respuesta de Carlos Mendoza a PA-36, PA-37, PA-38, PA-39 y PA-40. El texto se transcribe sin cambios.
+
+PA-36: comprobante del cobro en ruta sin foto
+
+Ya usamos recibos de papel numerados. Que el vendedor anote en el formulario:
+
+el número del recibo,
+el medio de pago y el monto,
+y si es cheque, el banco y el número del cheque.
+
+El recibo en papel vuelve a la oficina con el depósito. Luis lo confirma comparando ambos. La foto, después.
+
+PA-38: pago sin identificar a los 5 días
+
+Tu idea me gusta: que avise el sistema automáticamente, a Luis y a mí a la vez. Que salga en mi tablero y también por correo. Luis sigue siendo quien lo resuelve, pero yo no quiero depender de que se acuerde de avisarme.
+
+PA-39: un mensaje cada 3 días frente al calendario
+
+Gana el límite de un mensaje cada 3 días. Es lo que protege la relación con el cliente. Entonces el calendario queda así:
+
+3 días antes del vencimiento,
+el día del vencimiento,
+3 días después,
+7 días después,
+15 días después.
+
+Todos están separados por 3 días o más. Que esas fechas sean configurables.
+
+PA-37 y PA-40: confirmo
+
+PA-37: no cobro recargos, así que no lo he definido. Que sea un parámetro apagado, con porcentaje y base. Cuando decida cobrarlo, te digo.
+PA-40: sí, un interruptor que solo yo cambio. El criterio es un mes sin ningún mensaje equivocado.
