@@ -12,13 +12,13 @@ Cosas que no se pueden decidir con la información actual. Regla del proyecto: n
 
 | ID | Pregunta | Origen | Decide | Bloquea | Estado |
 |---|---|---|---|---|---|
-| (ninguna) | No hay dudas de negocio abiertas para Carlos. PA-32 pasó a "Dudas técnicas e investigación" el 2026-12-10, porque la decide el abogado. | | | | |
+| (ninguna) | Las dudas PA-43 a PA-55 están en "Dudas abiertas al redactar los requisitos funcionales", al final de este archivo. PA-32 pasó a "Dudas técnicas e investigación" el 2026-12-10, porque la decide el abogado. | | | | |
 
 ## Tensiones entre respuestas
 
 | ID | Qué se contradice | Por qué importa | Decide | Bloquea | Estado |
 |---|---|---|---|---|---|
-| (ninguna) | No hay tensiones abiertas. PA-36 y PA-39 se resolvieron el 2026-12-10 (ver "Resueltas"). | | | | |
+| (ninguna) | Ninguna en esta tabla. La tensión entre RN-49, RN-38 y RN-53 se pregunta en PA-50. PA-36 y PA-39 se resolvieron el 2026-12-10 (ver "Resueltas"). | | | | |
 
 ## Dudas técnicas e investigación
 
@@ -90,3 +90,23 @@ Fuente de las respuestas con fecha 2026-12-10: `docs/05-respuestas-validacion-ca
 | PA-40 | El paso a envío automático es un interruptor que solo el gerente cambia. El criterio es un mes sin ningún mensaje equivocado. El interruptor no existe en el MVP: no hay envío automático hasta que haya envío oficial (decisión 0002, actualizada el 2026-12-10). | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, segunda ronda | RN-49, M-36 |
 | PA-41 | Mensaje equivocado: lo puede reportar Rosa, Luis, el supervisor o el vendedor al que le reclaman. Lo registran Rosa o Luis con motivo (cliente equivocado, ya pagado, monto mal). Queda en el historial del cliente y el gerente ve el conteo del mes. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, tercera ronda | RN-49, RN-95, RN-96, RN-97, M-37, M-38, M-39 |
 | PA-42 | Un recordatorio que cae en domingo o feriado se corre al siguiente día hábil, siempre que queden al menos 3 días desde el último mensaje. Si no, se omite. | 2026-12-10 | `docs/05-respuestas-validacion-carlos.md`, tercera ronda | RN-07 (absorbió a RN-98), RN-51, RN-82 |
+
+## Dudas abiertas al redactar los requisitos funcionales
+
+Surgieron al redactar `docs/06-requisitos-funcionales.md` (2026-12-22). En "Bloquea", RF remite a ese documento.
+
+| ID | Pregunta | Origen | Decide | Bloquea | Estado |
+|---|---|---|---|---|---|
+| PA-43 | ¿Cuáles de estas funciones, que no figuran en los 12 puntos de P27, deben estar en el MVP?: crédito y límite (RF-06 a RF-08), inactivar clientes y notas internas (RF-09, RF-10), anulaciones, condonación e incobrables (RF-15 a RF-19, RF-90), pagos sin identificar y cheques devueltos (RF-27 a RF-30), pedir excepción, control antes de despachar, aprobación de promesas y escalamiento (RF-37, RF-38, RF-55 a RF-57), mensajes equivocados (RF-51, RF-52, RF-73), reportes adicionales y respaldo diario (RF-63 a RF-72), acceso del proveedor, borrado y entrega de datos (RF-80 a RF-82), historial de pagos y cuadre de arranque (RF-91, RF-92). | P27, rondas de validación | Carlos, Emanuel | RN-27, RN-29, RN-35, RN-37, RN-87 | Abierta |
+| PA-44 | Plantilla de importación: ¿qué columnas lleva cada archivo, con qué dato se identifica una factura o un cliente al reimportar, cómo se carga la fecha de entrega firmada y, si hay filas con error, se cargan las válidas? (CUFE: L-06.) | Decisión 0001, P27 punto 2 | Emanuel, Carlos | RN-06, RN-78, RN-90 | Abierta |
+| PA-45 | Cálculos: ¿cómo se calculan los días promedio de cobro? ¿Dónde se muestra la deuda aún no vencida en la antigüedad? ¿Qué período se usa para "dos meses de compras"? ¿Cómo se asigna un cliente a un cobrador? | P13, P27 puntos 4, 5 y 12 | Carlos, contador | RN-03, RN-46 | Abierta |
+| PA-46 | Estado del cliente: si tiene a la vez mora, bloqueo y disputa, ¿qué estado se muestra? Un cliente exento que supera el umbral, ¿en qué estado queda y qué pasa después de la llamada? | P13, P30 | Carlos | RN-15, RN-47 | Abierta |
+| PA-47 | Excepción de bloqueo: ¿vale para un pedido o por un período? ¿En qué forma se guarda la promesa de pago "por escrito"? | P10, P12 | Carlos | RN-13, RN-14 | Abierta |
+| PA-48 | Pagos: ¿quién registra los pagos que no son cobros en ruta? ¿Qué cuenta como comprobante en el MVP, sin foto? ¿Cómo se detecta un pago duplicado? Los 5 días de un pago sin identificar, ¿son naturales o hábiles? | P12, P13, validación PA-21 y PA-38 | Carlos | RN-22, RN-27, RN-28 | Abierta |
+| PA-49 | Promesas de pago: además de la fecha, ¿qué se registra (por ejemplo, monto)? ¿Cuándo está vigente, cumplida o incumplida? ¿Desde qué fecha se cuentan los 30 días que exigen aprobación? | P9, P12, validación PA-30 | Carlos | RN-39, RN-41, RN-49 | Abierta |
+| PA-50 | Recordatorios semiautomáticos: ¿los clientes exentos y las facturas en disputa aparecen en la lista marcados o se excluyen? (RN-49 los pone entre los casos que se revisan; RN-38 y RN-53 dicen que no reciben recordatorio.) ¿Cómo sabe el sistema que un mensaje preparado salió de verdad, dato del que depende el límite de 3 días? ¿Puede enviar Luis si Rosa no está? ¿Cómo se entera el sistema de que un cliente respondió y cómo se reanuda? ¿La pausa es general o por cliente, y quién reanuda? Si un cliente tiene varias facturas el mismo día, ¿va un solo mensaje? ¿Qué pasa con un mensaje que no se envió en su día? | P27 punto 9, validación PA-07, PA-08 y PA-35 | Carlos | RN-38, RN-49, RN-50, RN-53, RN-56, RN-82, RN-83 | Abierta |
+| PA-51 | Plazo: ¿el vencimiento usa el plazo que trae la factura o el del cliente en el sistema? Si el gerente cambia el plazo de un cliente, ¿afecta a las facturas ya emitidas? | P13, validación PA-05 | Carlos | RN-06, RN-08 | Abierta |
+| PA-52 | Doble verificación del gerente: ¿con qué método (por ejemplo, código al correo o aplicación)? | P25, validación PA-12 | Emanuel, Carlos | RN-74 | Abierta |
+| PA-53 | Permisos que la matriz no define: ¿quién resuelve una disputa y levanta la marca, inactiva un cliente, escribe notas internas y revierte un pago aplicado? ¿Cómo distingue el sistema los permisos de Rosa y de Luis, ambos cobradores? | Decisión 0006, matriz de roles | Carlos | RN-26, RN-38, RN-61, RN-71, M-06 | Abierta |
+| PA-54 | Control antes de despachar: el sistema no tiene pedidos. ¿Cómo recibe el monto del pedido para compararlo con el límite? | P12, P9 | Carlos | RN-16 | Abierta |
+| PA-55 | Consentimiento para mensajes: ¿las tiendas ya autorizaron que les escriban por WhatsApp? ¿Existe constancia de ello? ¿Qué rol registra el consentimiento? (La matriz de roles no lo dice.) La forma válida del consentimiento es criterio legal (L-02). | RN-54, indicación de Emanuel (2026-12-22) | Carlos | RN-54, RF-94 | Abierta |
