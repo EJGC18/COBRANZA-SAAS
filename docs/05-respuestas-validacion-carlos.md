@@ -148,3 +148,18 @@ Fuente: respuestas de Carlos Mendoza a dos casos que dejó la ronda 4: SLA fuera
 
 SLA fuera de horario: no pido guardia de noche. Lo que quiero es que, si el sistema cae fuera de horario o en domingo, esté funcionando antes de las 7 a.m. del siguiente día de operación, y que me avisen el mismo día. La respuesta de 4 horas y la de 1 hora en quincena valen solo dentro del horario.
 Sábados: el sábado sí es día hábil para mí. Cobramos y despachamos. Un vencimiento que cae en sábado se cobra ese día, y los recordatorios pueden salir los sábados en el mismo horario de 8 a 6. Solo cuentan como no hábiles los domingos y feriados.
+
+---
+
+## Sexta ronda
+
+Fecha: 2026-12-22
+
+Fuente: respuesta de Carlos Mendoza a PA-55. El texto se transcribe sin cambios.
+
+PA-55, respuesta de Carlos:
+
+- ¿Ya autorizaron los mensajes? Nunca se lo pedimos por escrito. Les escribimos porque son clientes y ellos mismos nos dieron el número.
+- ¿Hay constancia? No.
+- ¿Quién la registra? Rosa y el supervisor. El vendedor pide el permiso en la visita y avisa a Rosa.
+- Cómo arrancar en marzo: no quiero parar los recordatorios, pero prefiero hacerlo bien. Que los recordatorios salgan solo a los contactos con consentimiento registrado. A los demás los sigue llamando Rosa, como hoy. Si el abogado dice que hace falta, mandamos un primer mensaje a cada tienda pidiendo permiso.

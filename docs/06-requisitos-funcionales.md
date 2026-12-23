@@ -9,7 +9,7 @@ El producto es un sistema de cobranza para distribuidoras que venden a crédito.
 **Fuentes**
 
 - `docs/04-requisitos.md`: reglas de negocio (RN) y matriz de roles y permisos (M).
-- `docs/05-respuestas-validacion-carlos.md`: respuestas de Carlos, en cinco rondas. Si hay contradicción, manda la más reciente.
+- `docs/05-respuestas-validacion-carlos.md`: respuestas de Carlos, en seis rondas. Si hay contradicción, manda la más reciente.
 - `docs/decisiones/`: decisiones de Emanuel.
 - `docs/preguntas-abiertas.md`: preguntas abiertas y resueltas (PA).
 - "P27 punto N": punto N de la lista "Tiene que estar sí o sí" de la respuesta 27 de `docs/03-notas-entrevista.md`. "P13", "P18", etc. son otras respuestas de la entrevista.
@@ -18,16 +18,16 @@ El producto es un sistema de cobranza para distribuidoras que venden a crédito.
 
 **Prioridad (MoSCoW)**
 
-- **Must:** sale de los 12 puntos de P27, Carlos lo adelantó al MVP en las rondas de validación o Emanuel lo pidió de forma expresa (solo RF-94, 2026-12-22).
+- **Must:** sale de los 12 puntos de P27, Carlos lo adelantó al MVP en las rondas de validación o Emanuel lo pidió de forma expresa (solo RF-94, 2026-12-22, que Carlos respaldó después en la 6.ª ronda).
 - **Should:** pedido o validado por Carlos, sin indicación de que entre en el MVP.
 - **Could:** deseable, sin confirmar o sin pedido de función al sistema.
 - **Won't (por ahora):** dejado expresamente para después del MVP.
 
 Varios Should ya tienen reglas validadas por Carlos pero sin fecha de entrega. Su inclusión en el MVP se pregunta en PA-43.
 
-**PA:** "abiertas" son dudas sin respuesta. "Resueltas" son preguntas ya respondidas y se citan como origen, no como pendiente. Un criterio que dependa de una PA abierta no se puede dar por cerrado hasta resolverla.
+**PA:** "abiertas" son dudas sin respuesta. "Resueltas" son preguntas ya respondidas y se citan como origen, no como pendiente. "Respondida, pendiente de criterio legal" significa que Carlos ya contestó y falta el abogado (hoy solo PA-55, por L-02). Un criterio que dependa de una PA abierta no se puede dar por cerrado hasta resolverla.
 
-RF-94 (consentimiento, en el módulo de cobranza y recordatorios) se agregó después de numerar los demás y por eso está fuera de secuencia.
+RF-94 y RF-95 (consentimiento, en el módulo de cobranza y recordatorios) se agregaron después de numerar los demás y por eso están fuera de secuencia.
 
 Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamiento) no forman parte de este documento.
 
@@ -38,12 +38,12 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 | 1. Clientes | 5 | 5 | 0 | 0 | 10 |
 | 2. Facturas | 4 | 5 | 0 | 1 | 10 |
 | 3. Pagos | 6 | 4 | 1 | 2 | 13 |
-| 4. Cobranza y recordatorios | 16 | 6 | 2 | 3 | 27 |
+| 4. Cobranza y recordatorios | 16 | 7 | 2 | 3 | 28 |
 | 5. Reportes | 3 | 11 | 0 | 1 | 15 |
 | 6. Usuarios y permisos | 5 | 1 | 2 | 0 | 8 |
 | 7. Auditoría | 2 | 0 | 0 | 0 | 2 |
 | 8. Importación | 5 | 3 | 0 | 1 | 9 |
-| **Total** | **46** | **35** | **5** | **8** | **94** |
+| **Total** | **46** | **36** | **5** | **8** | **95** |
 
 ---
 
@@ -520,7 +520,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   1. Dado el gerente, cuando agrega un cliente, entonces se exige motivo y se guarda la fecha.
   2. Dado un rol distinto del gerente, cuando intenta modificar la lista, entonces el sistema lo rechaza.
   3. Dado un cliente exento que supera el umbral, cuando se evalúa, entonces no se bloquea automáticamente y queda señalado para llamada previa.
-  4. Dado un cliente exento (incluidas las cadenas), cuando corresponde un recordatorio, entonces no se prepara un mensaje para enviarle y queda señalado para que Rosa llame (cómo se muestra en la lista: PA-50).
+  4. Dado un cliente exento (incluidas las cadenas), cuando corresponde un recordatorio, entonces no se prepara un mensaje para enviarle y queda señalado en la lista de llamadas de Rosa (contenido y forma de la lista: PA-50).
 - **Prioridad:** Must
 - **Origen de la prioridad:** P27 puntos 8 y 9; validación PA-07
 - **RN:** RN-15, RN-53
@@ -564,16 +564,29 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 
 ### RF-94. Exigir consentimiento registrado para enviar mensajes
 
-- **Historia:** Como gerente, quiero que conste el consentimiento de cada contacto antes de que se le envíen mensajes, para cobrar sin exponer a la empresa.
+- **Historia:** Como gerente, quiero que los recordatorios salgan solo a los contactos con consentimiento registrado y que Rosa llame a los demás, para hacerlo bien sin dejar de cobrar.
 - **Criterios de aceptación:**
-  1. Dado un contacto, cuando se registra su consentimiento, entonces quedan guardados la fecha, el medio y quién lo registró (qué rol puede registrarlo: PA-55).
-  2. Dado un consentimiento sin fecha o sin medio, cuando se intenta guardar, entonces el sistema lo rechaza.
-  3. Dado un contacto sin consentimiento registrado, cuando se genera la lista de recordatorios, entonces no se prepara ningún mensaje para ese contacto.
-  4. Dado un contacto sin consentimiento registrado, cuando se intenta enviarle un recordatorio, entonces el sistema no lo permite.
+  1. Dado Rosa, el supervisor o el gerente (M-42; el gerente por indicación de Emanuel, sin confirmar con Carlos), cuando registra el consentimiento de un contacto, entonces quedan guardados la fecha, el medio y quién lo registró.
+  2. Dado un vendedor, Luis o el contador, o un registro sin fecha o sin medio, cuando se intenta guardar el consentimiento, entonces el sistema lo rechaza.
+  3. Dada la preparación de recordatorios, cuando se genera la lista, entonces solo se preparan mensajes para contactos con consentimiento registrado y los demás aparecen en la lista de llamadas de Rosa.
+  4. Dado un contacto sin consentimiento registrado, cuando se intenta enviarle un mensaje, entonces el sistema no lo permite; la única excepción es la solicitud de permiso de RF-95, y solo cuando esté disponible.
 - **Prioridad:** Must
-- **Origen de la prioridad:** indicación de Emanuel (2026-12-22); no sale de los 12 puntos de P27 ni de Carlos
+- **Origen de la prioridad:** indicación de Emanuel (2026-12-22); validación PA-55 (6.ª ronda de Carlos, para el arranque de marzo)
 - **RN:** RN-54, RN-57
-- **PA:** abiertas: PA-55. La forma válida del consentimiento depende además de L-02 (criterio legal, `docs/investigacion-legal.md`), y RN-54 sigue **sin confirmar con Carlos**.
+- **PA:** PA-55 (respondida, pendiente de criterio legal L-02: la forma válida del consentimiento, `docs/investigacion-legal.md`). Abiertas: PA-50 (lista de llamadas), PA-53 (cómo se distingue a Rosa de Luis).
+
+### RF-95. Enviar una solicitud de permiso a un contacto
+
+- **Historia:** Como gerente, quiero que se pueda pedir permiso con un primer mensaje a un contacto sin consentimiento, para incluirlo en los recordatorios si lo autoriza.
+- **Criterios de aceptación:**
+  1. Dado L-02 sin resolver, o resuelto en el sentido de que ese mensaje no hace falta, cuando se intenta enviar la solicitud, entonces el sistema no lo permite.
+  2. Dado que el abogado determinó que hace falta y un contacto sin consentimiento registrado, cuando se prepara la solicitud, entonces el mensaje pide permiso y no contiene facturas, montos, vencimientos ni otro cobro.
+  3. Dada una solicitud preparada, cuando nadie hace clic para enviarla, entonces no se envía ningún mensaje.
+  4. Dado un contacto que recibió la solicitud y no tiene consentimiento registrado, cuando se genera la lista de recordatorios, entonces no se le prepara recordatorio y sigue en la lista de llamadas de Rosa.
+- **Prioridad:** Should
+- **Origen de la prioridad:** validación PA-55 (6.ª ronda: "si el abogado dice que hace falta"); sujeto a L-02; decisión 0002 (envío semiautomático)
+- **RN:** RN-54, RN-56
+- **PA:** PA-55 (respondida, pendiente de criterio legal L-02). Abiertas: PA-56 (quién envía, texto, límite de 3 días y demás condiciones).
 
 ### RF-43. Generar la lista de recordatorios
 
@@ -582,11 +595,11 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   1. Dada una factura pendiente que vence en 3 días y un contacto con consentimiento registrado, cuando se genera la lista del día, entonces el cliente aparece con su mensaje preparado.
   2. Dadas facturas en el día del vencimiento o a 3, 7 o 15 días de atraso, cuando se genera la lista, entonces aparecen según el calendario.
   3. Dada una factura sin saldo, en disputa o en revisión, cuando se genera la lista, entonces no se prepara mensaje para ella (si las disputas aparecen marcadas o se excluyen: PA-50).
-  4. Dado un contacto sin consentimiento registrado (RF-94), cuando se genera la lista, entonces no se prepara ningún recordatorio para ese contacto.
+  4. Dado un contacto sin consentimiento registrado (RF-94), cuando se genera la lista, entonces no se prepara recordatorio para ese contacto y aparece en la lista de llamadas de Rosa.
 - **Prioridad:** Must
-- **Origen de la prioridad:** P27 punto 9
+- **Origen de la prioridad:** P27 punto 9; validación PA-55 (6.ª ronda)
 - **RN:** RN-38, RN-40, RN-48, RN-54, RN-56, RN-85
-- **PA:** abiertas: PA-50, PA-55. Resueltas: PA-39
+- **PA:** PA-55 (respondida, pendiente de criterio legal L-02). Abiertas: PA-50. Resueltas: PA-39
 
 ### RF-44. Limitar la frecuencia y los días de los mensajes
 
@@ -632,13 +645,13 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Historia:** Como cobrador, quiero enviar cada mensaje preparado con un clic, para ahorrar tiempo sin arriesgar el número de la empresa.
 - **Criterios de aceptación:**
   1. Dado un mensaje aprobado para un contacto con consentimiento registrado, en día hábil entre 8 a.m. y 6 p.m. (hora de Panamá), cuando Rosa hace un clic, entonces el mensaje queda listo en WhatsApp para que Rosa lo envíe.
-  2. Dado un contacto sin consentimiento registrado, una hora fuera de ese rango, un domingo o un feriado, cuando se intenta enviar, entonces el sistema no lo permite.
+  2. Dado un contacto sin consentimiento registrado, una hora fuera de ese rango, un domingo o un feriado, cuando se intenta enviar un recordatorio, entonces el sistema no lo permite.
   3. Dada una lista aprobada, cuando nadie hace clic, entonces no se envía ningún mensaje.
   4. Dado un mensaje que consta como enviado (cómo lo sabe el sistema: PA-50), cuando se consulta el historial del cliente, entonces aparece con fecha, hora y quién lo envió.
 - **Prioridad:** Must
 - **Origen de la prioridad:** P27 punto 9 y recorte de P27; decisión 0002
 - **RN:** RN-51, RN-52, RN-54, RN-55, RN-56, RN-57
-- **PA:** abiertas: PA-50 (incluye si Luis puede enviar cuando Rosa no está), PA-55. Resueltas: PA-15
+- **PA:** PA-55 (respondida, pendiente de criterio legal L-02). Abiertas: PA-50 (incluye si Luis puede enviar cuando Rosa no está). Resueltas: PA-15
 
 ### RF-48. Pausar el envío de recordatorios
 
@@ -1222,7 +1235,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 
 | RF | Qué se adelantó, precisó o pidió | Cita |
 |---|---|---|
-| RF-94 | Consentimiento para mensajes: lo pidió Emanuel, no Carlos | indicación de Emanuel (2026-12-22) |
+| RF-94 | Recordatorios solo a contactos con consentimiento registrado; los demás, por llamada de Rosa | indicación de Emanuel (2026-12-22); validación PA-55 (6.ª ronda) |
 | RF-05 | Plazo por cliente entra al MVP | validación PA-05 |
 | RF-13, RF-14 | Marcador "en disputa" entra al MVP | validación PA-06 |
 | RF-25, RF-26 | Saldo a favor entra al MVP | validación PA-21 |
@@ -1281,6 +1294,7 @@ El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalle
 | RF-41 | Should | RN-77, RN-99 |
 | RF-42 | Must | RN-48, RN-77, RN-82 |
 | RF-94 | Must | RN-54, RN-57 |
+| RF-95 | Should | RN-54, RN-56 |
 | RF-43 | Must | RN-38, RN-40, RN-48, RN-54, RN-56, RN-85 |
 | RF-44 | Must | RN-07, RN-82, RN-99 |
 | RF-45 | Must | RN-52, RN-81, RN-84 |
