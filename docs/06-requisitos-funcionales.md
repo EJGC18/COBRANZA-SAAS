@@ -330,17 +330,18 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **RN:** RN-23, RN-24
 - **PA:** resueltas: PA-11, PA-34, PA-36
 
-### RF-24. Confirmar cobros pendientes
+### RF-24. Confirmar cobros y pagos pendientes
 
-- **Historia:** Como cobrador, quiero confirmar los cobros pendientes al verlos en el banco o el depósito, para que solo cuente el dinero recibido.
+- **Historia:** Como cobrador, quiero confirmar los cobros y pagos pendientes al verlos en el banco o el depósito, para que solo cuente el dinero recibido.
 - **Criterios de aceptación:**
-  1. Dado Luis, cuando abre los cobros pendientes, entonces ve cada uno con número de recibo, medio, monto y, si es cheque, banco y número.
-  2. Dado un cobro pendiente, cuando Luis lo confirma, entonces puede aplicarlo a facturas y queda registrado quién confirmó y cuándo.
-  3. Dado Rosa, el supervisor, un vendedor o el contador, cuando intenta confirmar, entonces el sistema lo rechaza. El gerente sí puede, como respaldo.
+  1. Dado un cobro o pago que registra Rosa o un vendedor, cuando se guarda, entonces queda "pendiente de confirmar" hasta que Luis lo confirme.
+  2. Dado un pendiente, cuando Luis lo abre, entonces ve el medio y el monto (en un cobro en ruta, además el número de recibo y, si es cheque, banco y número) y, al confirmarlo, puede aplicarlo a facturas y queda registrado quién confirmó y cuándo.
+  3. Dada una transferencia que registra Luis, cuando él mismo la aplica, entonces cuenta como confirmada sin otro paso.
+  4. Dado Rosa, el supervisor, un vendedor o el contador, cuando intenta confirmar, entonces el sistema lo rechaza. El gerente sí puede, como respaldo de Luis.
 - **Prioridad:** Must
-- **Origen de la prioridad:** P27 punto 3; validación PA-34
+- **Origen de la prioridad:** P27 punto 3; validación PA-34; 7.ª ronda, cierre
 - **RN:** RN-23, RN-24, RN-25, RN-57
-- **PA:** resueltas: PA-34, PA-36
+- **PA:** abiertas: PA-68 (otros medios y otros roles que registran). Resueltas: PA-34, PA-36
 
 ### RF-25. Dejar el excedente como saldo a favor
 
@@ -941,17 +942,18 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **RN:** RN-37, RN-86
 - **PA:** abiertas: PA-43. Resueltas: PA-23
 
-### RF-72. Enviar el respaldo diario de la cartera
+### RF-72. Enviar el respaldo de la cartera dos veces al día
 
-- **Historia:** Como gerente, quiero recibir cada día la cartera en mi correo, para trabajar aunque el sistema falle.
+- **Historia:** Como gerente, quiero recibir la cartera en mi correo dos veces al día, para trabajar aunque el sistema falle.
 - **Criterios de aceptación:**
-  1. Dado un día, cuando se genera el respaldo, entonces llega un envío al correo del gerente y a ningún otro.
-  2. Dado el archivo, cuando se intenta abrir sin contraseña, entonces no se puede.
-  3. Dado el envío, cuando se revisa, entonces no hay una copia de Excel sin protección.
+  1. Dada la importación de la 1 p. m. terminada, cuando sale la copia del mediodía, entonces llega al correo del gerente con los datos de esa importación.
+  2. Dado el mismo día, cuando sale la copia de la noche, entonces llega una segunda copia al correo del gerente.
+  3. Dada cualquiera de las dos copias, cuando se revisan sus destinatarios, entonces solo figura el correo del gerente.
+  4. Dado el archivo de cualquiera de las dos, cuando se intenta abrir sin contraseña, entonces no se puede, y el envío no trae una copia de Excel sin protección.
 - **Prioridad:** Must
-- **Origen de la prioridad:** decisión de Emanuel (2026-12-23): Carlos acepta caídas de hasta 4 horas contando con este respaldo (validación PA-58, 7.ª ronda); pedido en validación PA-13 y P25
+- **Origen de la prioridad:** decisión de Emanuel (2026-12-23): Carlos acepta caídas de hasta 4 horas contando con este respaldo (validación PA-58, 7.ª ronda); pedido en validación PA-13 y P25; dos copias al día en 7.ª ronda, cierre
 - **RN:** RN-87
-- **PA:** resueltas: PA-13, PA-58
+- **PA:** abiertas: PA-68 (hora de la copia de la noche e importación retrasada). Resueltas: PA-13, PA-58
 
 ### RF-73. Ver el conteo mensual de mensajes equivocados
 
@@ -1242,7 +1244,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 | RF-79 | Doble verificación del gerente se adelanta | validación PA-12 |
 | RF-88 | Importar 2 veces al día en el MVP | validación PA-09 |
 | RF-89 | Notas de crédito entran al MVP por importación | validación PA-10 |
-| RF-72 | Respaldo diario de la cartera por correo | decisión de Emanuel (2026-12-23); validación PA-58 (7.ª ronda) |
+| RF-72 | Respaldo de la cartera por correo, dos veces al día | decisión de Emanuel (2026-12-23); validación PA-58 (7.ª ronda); 7.ª ronda, cierre |
 
 El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalles de los recordatorios y exentos (RF-39, RF-40, RF-42, RF-44, RF-45, RF-49) se apoyan en los puntos 3, 8 y 9 y los precisan las rondas de validación.
 

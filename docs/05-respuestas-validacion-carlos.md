@@ -188,3 +188,13 @@ Fuente: aclaraciones transmitidas por Emanuel; no es una transcripción literal 
 
 - Pago confirmado es el que confirma Luis. Lo digitado y sin confirmar se tolera perderlo, hasta 1 hora, si el sistema avisa. Los cobros en ruta se vuelven a digitar con el recibo en papel; las transferencias y Yappy, con la captura o el comprobante del banco.
 - Los 44 pagos son el total diario, con abonos y pagos parciales. Los 25 a 30 son clientes distintos que pagan.
+
+### Séptima ronda, cierre
+
+Fecha: 2026-12-23
+
+Fuente: aclaraciones y decisiones transmitidas por Emanuel; no es una transcripción literal de Carlos.
+
+- Caídas en quincena durante el piloto: la meta es responder en 1 hora y, si no se logra, en 4 horas, con aviso inmediato a Carlos y un teléfono de contacto. El suplente es condición del contrato definitivo.
+- Respaldo de la cartera: Carlos pide dos copias al día, una al mediodía, tras la importación de la 1 p. m., y otra en la noche, ambas a su correo.
+- Pago confirmado: una transferencia que Luis registra y aplica él mismo cuenta como confirmada. Lo que registra Rosa o un vendedor queda pendiente hasta que Luis lo confirme.

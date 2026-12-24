@@ -153,7 +153,7 @@ Un requisito no funcional (RNF) dice con qué calidad o bajo qué condiciones de
 
 ## 2. Disponibilidad y respaldo
 
-La duración máxima de una caída quedó fijada en la 7.ª ronda: 4 horas en horario normal y 1 hora en quincena (RNF-12). Reemplaza las cifras de P18 (1 hora y unos 15 minutos, que eran un deseo). RN-92 recoge ese máximo.
+La duración máxima de una caída quedó fijada en la 7.ª ronda: 4 horas en horario normal y 1 hora en quincena (RNF-12). Reemplaza las cifras de P18 (1 hora y unos 15 minutos, que eran un deseo). RN-92 recoge ese máximo. Durante el piloto, la respuesta en quincena tiene la regla propia de RNF-12 (7.ª ronda, cierre).
 
 ### RNF-11. Horario en que el sistema debe estar disponible
 
@@ -167,31 +167,31 @@ La duración máxima de una caída quedó fijada en la 7.ª ronda: 4 horas en ho
 
 ### RNF-12. Respuesta y duración máxima de una caída
 
-- **Descripción:** Dentro del horario normal, una caída dura como máximo 4 horas; en quincena, como máximo 1 hora (meta fijada por indicación de Emanuel con la respuesta de Carlos a PA-58). Dentro de esos mismos plazos, alguien del proveedor contesta al gerente y empieza a trabajar. No hay guardia nocturna: si la caída ocurre fuera del horario normal o en un día no hábil, el sistema debe estar funcionando antes de las 7 a.m. del siguiente día hábil. El gerente sabe por escrito a quién llamar (P8). Los 15 minutos de P18 eran un deseo, no una meta. El cumplimiento del plazo de 1 hora durante el piloto está pendiente de PA-67.
-- **Verificación:** Simular una caída en día normal, otra en quincena y otra fuera de horario, y comparar las horas registradas de caída, respuesta y recuperación con estos plazos.
-- **Origen:** validación PA-19, 4.ª y 5.ª rondas; validación PA-58 (7.ª ronda); P8
+- **Descripción:** Dentro del horario normal, una caída dura como máximo 4 horas; en quincena, como máximo 1 hora (meta fijada por indicación de Emanuel con la respuesta de Carlos a PA-58). Dentro de esos mismos plazos, alguien del proveedor contesta al gerente y empieza a trabajar. Durante el piloto, en quincena, la meta es responder en 1 hora y, si no se logra, en 4 horas, con aviso inmediato a Carlos (RNF-13) y un teléfono de contacto. Si la respuesta puede llegar a 4 horas, la duración máxima de 1 hora no se puede garantizar durante el piloto; no se ha dicho qué duración máxima rige entonces (PA-68). El suplente es condición del contrato definitivo (RNF-41). No hay guardia nocturna: si la caída ocurre fuera del horario normal o en un día no hábil, el sistema debe estar funcionando antes de las 7 a.m. del siguiente día hábil. El gerente sabe por escrito a quién llamar (P8). Los 15 minutos de P18 eran un deseo, no una meta.
+- **Verificación:** Simular una caída en día normal, otra en quincena y otra fuera de horario, y comparar las horas registradas de caída, respuesta y recuperación con estos plazos. En el simulacro de quincena del piloto, comprobar además si se respondió en 1 hora o, como límite, en 4, y que Carlos recibió el aviso y tiene el teléfono de contacto.
+- **Origen:** validación PA-19, 4.ª y 5.ª rondas; validación PA-58 (7.ª ronda); 7.ª ronda, cierre; P8
 - **RN:** RN-92
 - **Prioridad:** Must
 - **Origen de la prioridad:** validación PA-64 (7.ª ronda)
-- **Depende de:** PA-67, PA-68
+- **Depende de:** PA-68
 
 ### RNF-13. Aviso y explicación de una caída
 
-- **Descripción:** El proveedor avisa al gerente de una caída el mismo día, sin esperar a que el gerente se entere por un usuario, y después le explica qué pasó y qué se hará para que no se repita. El plazo de la explicación es una meta por definir (PA-60).
-- **Verificación:** En un simulacro, comprobar que existe el aviso fechado el mismo día y la explicación escrita.
-- **Origen:** P25; validación PA-19 y 5.ª ronda
+- **Descripción:** El proveedor avisa al gerente de una caída sin esperar a que el gerente se entere por un usuario, y después le explica qué pasó y qué se hará para que no se repita. Durante el piloto el aviso es inmediato y el gerente tiene un teléfono de contacto; fuera del piloto, el aviso llega el mismo día. Cuántos minutos es "inmediato" (PA-68) y el plazo de la explicación (PA-60) son metas por definir.
+- **Verificación:** En un simulacro del piloto, comprobar la hora de la caída y la del aviso, que el teléfono de contacto responde y que existe la explicación escrita.
+- **Origen:** P25; validación PA-19 y 5.ª ronda; 7.ª ronda, cierre
 - **RN:** RN-92
 - **Prioridad:** Must
 - **Origen de la prioridad:** validación PA-64 (7.ª ronda)
-- **Depende de:** PA-60
+- **Depende de:** PA-60, PA-68
 
 RNF-14: fusionado en RNF-12 (2026-12-23)
 
 ### RNF-15. No perder pagos registrados
 
-- **Descripción:** Ningún pago confirmado se pierde nunca; un pago confirmado es el que confirma Luis (RF-24). Ante una caída o una falla, solo se tolera perder lo digitado y sin confirmar, hasta 1 hora, y si el sistema avisa de la pérdida. Lo perdido se vuelve a digitar: los cobros en ruta, con el recibo en papel; las transferencias y Yappy, con la captura o el comprobante del banco. La captura o el comprobante se consultan fuera del sistema: guardar su foto sigue fuera del MVP (RF-32). Con qué se vuelve a digitar un cheque recibido en oficina o un efectivo sin recibo está por definir (PA-68). La frecuencia de los respaldos, el tiempo que se guardan y el tiempo de restauración son metas por definir (PA-68).
-- **Verificación:** En un entorno de prueba, registrar pagos confirmados y sin confirmar con hora conocida, provocar una pérdida de datos y restaurar. Comprobar tres cosas: están todos los pagos confirmados, incluidos los de la última hora; lo que falte es solo lo digitado y sin confirmar, de no más de 1 hora; y el sistema avisa de la pérdida y lo perdido se puede volver a digitar con el recibo en papel (cobros en ruta) o con la captura o el comprobante del banco (transferencias y Yappy).
-- **Origen:** P18; validación PA-59 (7.ª ronda); 7.ª ronda, continuación
+- **Descripción:** Ningún pago confirmado se pierde nunca. Está confirmado el pago que confirma Luis, o el gerente como su respaldo, y la transferencia que Luis registra y aplica él mismo; lo que registra Rosa o un vendedor queda pendiente hasta que Luis lo confirme (RF-24). Ante una caída o una falla, solo se tolera perder lo digitado y sin confirmar, hasta 1 hora, y si el sistema avisa de la pérdida. Lo perdido se vuelve a digitar: los cobros en ruta, con el recibo en papel; las transferencias y Yappy, con la captura o el comprobante del banco. La captura o el comprobante se consultan fuera del sistema: guardar su foto sigue fuera del MVP (RF-32). Con qué se vuelve a digitar un cheque recibido en oficina o un efectivo sin recibo está por definir (PA-68). La frecuencia de los respaldos, el tiempo que se guardan y el tiempo de restauración son metas por definir (PA-68).
+- **Verificación:** En un entorno de prueba, registrar pagos confirmados (incluida una transferencia que Luis registre y aplique) y sin confirmar (registrados por Rosa y por un vendedor) con hora conocida, provocar una pérdida de datos y restaurar. Comprobar tres cosas: están todos los pagos confirmados, incluidos los de la última hora; lo que falte es solo lo digitado y sin confirmar, de no más de 1 hora; y el sistema avisa de la pérdida y lo perdido se puede volver a digitar con el recibo en papel (cobros en ruta) o con la captura o el comprobante del banco (transferencias y Yappy).
+- **Origen:** P18; validación PA-59 (7.ª ronda); 7.ª ronda, continuación; 7.ª ronda, cierre
 - **RN:** ninguna
 - **Prioridad:** Must
 - **Origen de la prioridad:** P27 punto 3 (registrar pagos)
@@ -199,9 +199,9 @@ RNF-14: fusionado en RNF-12 (2026-12-23)
 
 ### RNF-16. Cartera disponible aunque el sistema falle
 
-- **Descripción:** Cada mañana el gerente tiene en su correo la cartera del día, de modo que pueda consultarla sin el sistema. La hora límite de llegada es una meta por definir (PA-68). Función: RF-72 (con contraseña y solo a su correo). Carlos cuenta con "la hoja de Excel de respaldo" para trabajar durante una caída (7.ª ronda).
-- **Verificación:** Con el sistema detenido después del envío, abrir el archivo desde el correo y comprobar que trae la cartera de ese día; revisar la hora de llegada de varios días.
-- **Origen:** P25; validación PA-13; validación PA-58 (7.ª ronda)
+- **Descripción:** El gerente recibe en su correo dos copias de la cartera al día, de modo que pueda consultarla sin el sistema: una al mediodía, tras la importación de la 1 p. m., y otra en la noche. La hora de la copia de la noche, la hora límite de llegada y qué pasa si la importación de la 1 p. m. se retrasa o no se hace están por definir (PA-68). Función: RF-72 (con contraseña y solo a su correo). Carlos cuenta con "la hoja de Excel de respaldo" para trabajar durante una caída (7.ª ronda).
+- **Verificación:** Durante varios días, comprobar que llegan las dos copias solo al correo del gerente, con su hora de llegada, y que la del mediodía trae los datos de la importación de la 1 p. m. Con el sistema detenido después de un envío, abrir el archivo desde el correo y consultar la cartera.
+- **Origen:** P25; validación PA-13; validación PA-58 (7.ª ronda); 7.ª ronda, cierre
 - **RN:** RN-87
 - **Prioridad:** Must
 - **Origen de la prioridad:** decisión de Emanuel (2026-12-23): Carlos acepta caídas de hasta 4 horas contando con ese respaldo (validación PA-58, 7.ª ronda)
@@ -475,13 +475,13 @@ Nada de este grupo está confirmado por un abogado. El consentimiento para mensa
 
 ### RNF-41. Contrato de servicio por escrito
 
-- **Descripción:** Antes de operar queda por escrito quién responde por qué ante una caída o una filtración (P25), y los plazos de respuesta y de duración máxima de una caída de RNF-12. El contenido legal del contrato está por confirmar (L-09). No se firma nada hasta cerrar PA-67.
-- **Verificación:** Revisar que el contrato firmado contiene las responsabilidades y los plazos de RNF-12.
-- **Origen:** P25; validación PA-19
+- **Descripción:** Antes de operar queda por escrito quién responde por qué ante una caída o una filtración (P25), y los plazos de respuesta y de duración máxima de una caída de RNF-12. El contrato definitivo exige además contar con un suplente que atienda las caídas. El contenido legal del contrato está por confirmar (L-09).
+- **Verificación:** Revisar que el contrato firmado contiene las responsabilidades y los plazos de RNF-12 y, en el definitivo, que hay un suplente designado.
+- **Origen:** P25; validación PA-19; 7.ª ronda, cierre
 - **RN:** RN-92
 - **Prioridad:** Should
 - **Origen de la prioridad:** es una condición del servicio, no de una función del MVP, y Carlos no lo nombró al subir requisitos a Must (validación PA-64)
-- **Depende de:** L-09, PA-67
+- **Depende de:** L-09
 
 ---
 
@@ -492,6 +492,8 @@ Nada de este grupo está confirmado por un abogado. El consentimiento para mensa
 | Horario de los mensajes | RN-77 dice que los horarios de mensajes son configurables por empresa; RN-51 y RF-47 fijan de 8 a.m. a 6 p.m. y 06 no tiene una función para cambiarlo. | RNF-36 sigue RN-77 con 8 a 6 como valor confirmado; quién lo cambia y entre qué límites se pregunta en PA-65. |
 | Dispositivos | P22 exige Chrome, Windows y Android; P7 menciona unos pocos iPhone y RF-02 los incluye. | RNF-25 exige Android; iPhone se confirma en PA-62. |
 | Quincena y fin de mes | P18 nombra "quincena y fin de mes"; la definición de la 4.ª ronda (14 al 16 y 29 al 1) no dice qué pasa en un febrero sin día 29. | Se usa la definición de RN-92; febrero se pregunta en PA-68. |
+| Copia de la cartera | P25 la situaba en la mañana y la validación PA-13 pedía un respaldo diario; en la 7.ª ronda, cierre, Carlos pide dos copias al día. | RNF-16, RF-72 y RN-87 siguen las dos copias: mediodía y noche. |
+| Respuesta en quincena durante el piloto | La validación PA-58 fija una caída de 1 hora como máximo; la 7.ª ronda, cierre, admite que la respuesta llegue a 4 horas en el piloto. | RNF-12 recoge ambas; la duración máxima en el piloto se pregunta en PA-68. |
 
 ## Condiciones de la entrevista que no son un RNF aquí
 
