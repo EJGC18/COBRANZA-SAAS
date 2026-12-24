@@ -20,5 +20,6 @@ SaaS multi-tenant de cobranza para distribuidoras. Lee `README.md` y `docs/00-pl
 - No inventar requisitos: si falta información del cliente, anotarla como pregunta abierta en `docs/preguntas-abiertas.md`.
 - Multi-tenant desde el inicio: toda tabla y consulta lleva `tenant_id`.
 - Sin secretos en el repo. Variables de entorno y `.env.example`.
+- No enviar datos reales de clientes (nombres, teléfonos, saldos) a servicios de IA durante el desarrollo (RN-69). Usar datos ficticios.
 - Comentarios solo cuando explican un porqué. Sin comentarios que repitan el código.
 - Documentos y comentarios en español; nombres de código en inglés.

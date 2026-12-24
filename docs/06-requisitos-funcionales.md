@@ -9,7 +9,7 @@ El producto es un sistema de cobranza para distribuidoras que venden a crédito.
 **Fuentes**
 
 - `docs/04-requisitos.md`: reglas de negocio (RN) y matriz de roles y permisos (M).
-- `docs/05-respuestas-validacion-carlos.md`: respuestas de Carlos, en seis rondas. Si hay contradicción, manda la más reciente.
+- `docs/05-respuestas-validacion-carlos.md`: respuestas de Carlos, en siete rondas. Si hay contradicción, manda la más reciente.
 - `docs/decisiones/`: decisiones de Emanuel.
 - `docs/preguntas-abiertas.md`: preguntas abiertas y resueltas (PA).
 - "P27 punto N": punto N de la lista "Tiene que estar sí o sí" de la respuesta 27 de `docs/03-notas-entrevista.md`. "P13", "P18", etc. son otras respuestas de la entrevista.
@@ -18,7 +18,7 @@ El producto es un sistema de cobranza para distribuidoras que venden a crédito.
 
 **Prioridad (MoSCoW)**
 
-- **Must:** sale de los 12 puntos de P27, Carlos lo adelantó al MVP en las rondas de validación o Emanuel lo pidió de forma expresa (solo RF-94, 2026-12-22, que Carlos respaldó después en la 6.ª ronda).
+- **Must:** sale de los 12 puntos de P27, Carlos lo adelantó al MVP en las rondas de validación o Emanuel lo pidió o lo subió de forma expresa (RF-94, 2026-12-22, que Carlos respaldó después en la 6.ª ronda; y RF-72, 2026-12-23, porque Carlos cuenta con ese respaldo durante una caída, 7.ª ronda).
 - **Should:** pedido o validado por Carlos, sin indicación de que entre en el MVP.
 - **Could:** deseable, sin confirmar o sin pedido de función al sistema.
 - **Won't (por ahora):** dejado expresamente para después del MVP.
@@ -39,11 +39,11 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 | 2. Facturas | 4 | 5 | 0 | 1 | 10 |
 | 3. Pagos | 6 | 4 | 1 | 2 | 13 |
 | 4. Cobranza y recordatorios | 16 | 7 | 2 | 3 | 28 |
-| 5. Reportes | 3 | 11 | 0 | 1 | 15 |
+| 5. Reportes | 4 | 10 | 0 | 1 | 15 |
 | 6. Usuarios y permisos | 5 | 1 | 2 | 0 | 8 |
 | 7. Auditoría | 2 | 0 | 0 | 0 | 2 |
 | 8. Importación | 5 | 3 | 0 | 1 | 9 |
-| **Total** | **46** | **36** | **5** | **8** | **95** |
+| **Total** | **47** | **35** | **5** | **8** | **95** |
 
 ---
 
@@ -948,10 +948,10 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   1. Dado un día, cuando se genera el respaldo, entonces llega un envío al correo del gerente y a ningún otro.
   2. Dado el archivo, cuando se intenta abrir sin contraseña, entonces no se puede.
   3. Dado el envío, cuando se revisa, entonces no hay una copia de Excel sin protección.
-- **Prioridad:** Should
-- **Origen de la prioridad:** validación PA-13 y P25; Carlos no indicó si entra en el MVP
+- **Prioridad:** Must
+- **Origen de la prioridad:** decisión de Emanuel (2026-12-23): Carlos acepta caídas de hasta 4 horas contando con este respaldo (validación PA-58, 7.ª ronda); pedido en validación PA-13 y P25
 - **RN:** RN-87
-- **PA:** abiertas: PA-43. Resueltas: PA-13
+- **PA:** resueltas: PA-13, PA-58
 
 ### RF-73. Ver el conteo mensual de mensajes equivocados
 
@@ -1242,6 +1242,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 | RF-79 | Doble verificación del gerente se adelanta | validación PA-12 |
 | RF-88 | Importar 2 veces al día en el MVP | validación PA-09 |
 | RF-89 | Notas de crédito entran al MVP por importación | validación PA-10 |
+| RF-72 | Respaldo diario de la cartera por correo | decisión de Emanuel (2026-12-23); validación PA-58 (7.ª ronda) |
 
 El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalles de los recordatorios y exentos (RF-39, RF-40, RF-42, RF-44, RF-45, RF-49) se apoyan en los puntos 3, 8 y 9 y los precisan las rondas de validación.
 
@@ -1324,7 +1325,7 @@ El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalle
 | RF-69 | Should | RN-70 |
 | RF-70 | Should | RN-80 |
 | RF-71 | Should | RN-37, RN-86 |
-| RF-72 | Should | RN-87 |
+| RF-72 | Must | RN-87 |
 | RF-73 | Should | RN-97 |
 | RF-74 | Won't | RN-70 |
 | RF-75 | Must | RN-70, RN-73 |

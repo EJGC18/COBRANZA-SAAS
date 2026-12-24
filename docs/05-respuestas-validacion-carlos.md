@@ -163,3 +163,28 @@ PA-55, respuesta de Carlos:
 - ¿Hay constancia? No.
 - ¿Quién la registra? Rosa y el supervisor. El vendedor pide el permiso en la visita y avisa a Rosa.
 - Cómo arrancar en marzo: no quiero parar los recordatorios, pero prefiero hacerlo bien. Que los recordatorios salgan solo a los contactos con consentimiento registrado. A los demás los sigue llamando Rosa, como hoy. Si el abogado dice que hace falta, mandamos un primer mensaje a cada tienda pidiendo permiso.
+
+---
+
+## Séptima ronda
+
+Fecha: 2026-12-23
+
+Fuente: respuesta de Carlos Mendoza a PA-57, PA-58, PA-59 y PA-64. El texto se transcribe sin cambios.
+
+PA-58, caídas: "Lo de 15 minutos era lo que yo quisiera. Lo que puedo aceptar es lo que ya dije: máximo 4 horas en horario normal y 1 hora en quincena. Con eso puedo trabajar con la hoja de Excel de respaldo."
+
+PA-57, pagos en picos: "Los 44 son un día normal. En quincena, entre el 14 y el 16 y entre el 29 y el 1, se registran 70 a 90 pagos, porque un cliente paga varias facturas juntas. Diseñen para 90."
+
+PA-59, pérdida de datos: "Un pago ya confirmado no se puede perder nunca. Lo que sí tolero perder es lo digitado en la última hora, si el sistema me avisa y Luis lo vuelve a digitar con el recibo en papel."
+
+PA-64, subir a Must: "Sí, respuesta ante caídas, aviso de caída y aviso de filtración. Con datos reales no puedo arrancar sin eso. La retención de documentos depende del abogado."
+
+### Séptima ronda, continuación
+
+Fecha: 2026-12-23
+
+Fuente: aclaraciones transmitidas por Emanuel; no es una transcripción literal de Carlos.
+
+- Pago confirmado es el que confirma Luis. Lo digitado y sin confirmar se tolera perderlo, hasta 1 hora, si el sistema avisa. Los cobros en ruta se vuelven a digitar con el recibo en papel; las transferencias y Yappy, con la captura o el comprobante del banco.
+- Los 44 pagos son el total diario, con abonos y pagos parciales. Los 25 a 30 son clientes distintos que pagan.
