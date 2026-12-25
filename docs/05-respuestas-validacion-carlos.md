@@ -271,3 +271,12 @@ Fuente: respuestas de Carlos Mendoza transmitidas por Emanuel; no es una transcr
 - El gerente puede corregir todo en la ficha.
 - Nombre o RUC mal en la factura: se corrige en la facturación. Mientras tanto Luis lo corrige en el sistema y, si el Excel trae otro valor, el sistema avisa al gerente sin pisar la corrección.
 - Casilla vacía en el Excel: se conserva lo que había.
+
+### Octava ronda, quinto cierre
+
+Fecha: 2026-12-24
+
+Fuente: respuestas de Carlos Mendoza transmitidas por Emanuel; no es una transcripción literal de Carlos.
+
+- Luis puede llenar la dirección, el contacto, el vendedor y la ruta al crear un cliente, solo en la creación. Después, cada quien con su permiso.
+- Al reimportar, en los demás datos, como la dirección, manda lo corregido a mano, igual que en el teléfono.

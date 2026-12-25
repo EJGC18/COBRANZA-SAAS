@@ -43,7 +43,6 @@ PA-60 preguntaba qué se exige de cifrado, sesiones y claves, si las exportacion
 - **Consecuencia de la excepción a RN-59:** la auditoría no permite recuperar una cédula quitada o cambiada.
 - **Riesgo aceptado:** las fotos de comprobantes pueden traer una cédula y no se puede evitar. Las abre quien define RN-72: Luis, el gerente y quien subió la foto, aunque no sea uno de los dos primeros.
 - **Límite:** Rosa importa archivos (M-29). Si uno trae una columna de cédula de más, el sistema no la guarda, pero no puede impedir que la vea en el archivo original.
-- Pendiente: en RF-97, si Luis puede llenar la dirección, el contacto, el vendedor y la ruta al crear un cliente (PA-75).
 - Pendiente: si el RUC de una persona natural contiene o coincide con su cédula (PA-69).
 
 ## Historial
@@ -54,3 +53,4 @@ PA-60 preguntaba qué se exige de cifrado, sesiones y claves, si las exportacion
 - 2026-12-24: se registra la excepción a RN-59 para la cédula y que abrirla para corregirla cuenta como consulta. Carlos responde PA-72 y PA-73; RF-97 pasa a Should. Se abre PA-74.
 - 2026-12-24: Carlos responde PA-74 (quién marca una disputa, quién crea y edita la ficha, reimportación). Emanuel pasa RF-31 a Should y separa la edición de teléfono, WhatsApp y correo en RF-98 (Must). Se abre PA-75.
 - 2026-12-24: Emanuel aprueba tres interpretaciones: el supervisor ve la dirección porque la edita, y el RUC sigue oculto para él (M-21); edita solo los clientes de sus vendedores (M-51, M-52); y lo que corrige el gerente en teléfono, WhatsApp y correo también manda sobre el Excel (RN-101).
+- 2026-12-24: Carlos responde dos puntos de PA-75. Queda resuelto el pendiente sobre Luis al crear un cliente: puede llenar la dirección, el contacto, el vendedor y la ruta solo en la creación (M-50, RF-97). Al reimportar, lo corregido a mano manda también en los demás datos de la ficha (RN-101, RF-88).

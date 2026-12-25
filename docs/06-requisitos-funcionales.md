@@ -190,11 +190,11 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   1. Dado Luis o el gerente, cuando crea un cliente a mano, entonces queda solo en su empresa, de contado y sin límite de crédito; plazo y límite los asigna solo el gerente (RN-01, RN-05).
   2. Dado un usuario con permiso sobre el dato (nombre o RUC, M-49; dirección o persona de contacto, M-51; vendedor asignado o zona o ruta, M-52), cuando lo cambia, entonces queda guardado y en la auditoría con usuario, fecha, hora, valor anterior y nuevo.
   3. Dado un usuario sin permiso para crear o para cambiar ese dato, también con una solicitud directa, o cualquier usuario que intente editar el estado, que calcula el sistema, cuando lo intenta, entonces el sistema lo rechaza.
-  4. Dado Luis que crea un cliente, cuando intenta llenar la dirección, la persona de contacto, el vendedor asignado o la ruta, entonces el sistema lo rechaza (si debe poder: PA-75).
+  4. Dado Luis que crea un cliente, cuando llena la dirección, la persona de contacto, el vendedor asignado o la zona o ruta, entonces quedan guardados; y cuando después de la creación intenta cambiarlos, también con una solicitud directa, entonces el sistema lo rechaza.
 - **Prioridad:** Should
-- **Origen de la prioridad:** decisión de Emanuel (2026-12-24); se revisa con el estimado de esfuerzo, porque el MVP está grande. Teléfono, WhatsApp y correo se separaron en RF-98. Quién crea y quién edita: 8.ª ronda, tercer y cuarto cierre
+- **Origen de la prioridad:** decisión de Emanuel (2026-12-24); se revisa con el estimado de esfuerzo, porque el MVP está grande. Teléfono, WhatsApp y correo se separaron en RF-98. Quién crea y quién edita: 8.ª ronda, tercer, cuarto y quinto cierre
 - **RN:** RN-01, RN-05, RN-47, RN-57, RN-70, RN-80
-- **PA:** abiertas: PA-44 (cómo se reconoce en el Excel un cliente creado a mano), PA-69, PA-75 (datos que llena Luis al crear). Resueltas: PA-71, PA-72, PA-74
+- **PA:** abiertas: PA-44 (cómo se reconoce en el Excel un cliente creado a mano), PA-69, PA-75 (cliente sin vendedor y si lo llenado al crear cuenta como corregido a mano). Resueltas: PA-71, PA-72, PA-74
 
 ### RF-98. Editar el teléfono, el WhatsApp y el correo de un cliente
 
@@ -1200,12 +1200,12 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Criterios de aceptación:**
   1. Dada una importación de las 8 a.m., cuando se importa otra a la 1 p.m. el mismo día, entonces las facturas nuevas aparecen y las existentes se actualizan.
   2. Dado un archivo ya importado, cuando se importa de nuevo, entonces no hay facturas duplicadas, los pagos aplicados se conservan y los saldos no cambian.
-  3. Dado un teléfono, WhatsApp, correo, nombre o RUC corregido a mano, cuando se reimporta con otro valor, entonces se conserva el corregido y, si es el nombre o el RUC, el sistema avisa al gerente.
+  3. Dado un dato de la ficha corregido a mano (teléfono, WhatsApp, correo, nombre, RUC u otro que traiga el Excel, como la dirección), cuando se reimporta con otro valor, entonces se conserva el corregido y, si es el nombre o el RUC, el sistema avisa al gerente.
   4. Dada una reimportación, cuando el nombre o el RUC sin corrección a mano trae otro valor, entonces queda el de la factura; y cuando una casilla viene vacía, entonces se conserva lo que había.
 - **Prioridad:** Must
-- **Origen de la prioridad:** validación PA-09 (MVP); 8.ª ronda, tercer y cuarto cierre (qué valor manda)
+- **Origen de la prioridad:** validación PA-09 (MVP); 8.ª ronda, tercer, cuarto y quinto cierre (qué valor manda)
 - **RN:** RN-78, RN-101
-- **PA:** abiertas: PA-44, PA-75 (otros datos al reimportar y por dónde llega el aviso). Resueltas: PA-09, PA-72, PA-74
+- **PA:** abiertas: PA-44, PA-75 (archivo de clientes, si lo llenado al crear cuenta como corregido a mano y por dónde llega el aviso). Resueltas: PA-09, PA-72, PA-74
 
 ### RF-89. Importar notas de crédito
 
