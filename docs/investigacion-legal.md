@@ -50,6 +50,7 @@ Orden sugerido. Para cada una: fuente oficial primero, fecha de la norma, texto 
 | L-08 | ¿Qué reglas de uso y de opt-in tiene la WhatsApp Business Platform para mensajes de cobro? ¿Qué pasa si se usa el número con herramientas no oficiales? | Riesgo de bloqueo del número |
 | L-09 | ¿Qué debe incluir un contrato de servicio SaaS en Panamá sobre responsabilidad, aviso de incidentes y entrega de datos al terminar? | Contrato con Carlos |
 | L-10 | ¿Hay obligación de notificar una filtración de datos personales, a quién y en qué plazo? | Plan de incidentes |
+| L-11 | ¿En qué plazo y con qué contenido exige la ley entregar una explicación escrita de una filtración, tanto a la empresa cliente como a las personas afectadas? Relacionada con L-10. | Explicación escrita de una filtración (RNF-20) |
 
 ## Reglas para investigar
 
