@@ -198,3 +198,85 @@ Fuente: aclaraciones y decisiones transmitidas por Emanuel; no es una transcripc
 - Caídas en quincena durante el piloto: la meta es responder en 1 hora y, si no se logra, en 4 horas, con aviso inmediato a Carlos y un teléfono de contacto. El suplente es condición del contrato definitivo.
 - Respaldo de la cartera: Carlos pide dos copias al día, una al mediodía, tras la importación de la 1 p. m., y otra en la noche, ambas a su correo.
 - Pago confirmado: una transferencia que Luis registra y aplica él mismo cuenta como confirmada. Lo que registra Rosa o un vendedor queda pendiente hasta que Luis lo confirme.
+
+---
+
+## Octava ronda
+
+Fecha: 2026-12-24
+
+Fuente: respuesta de Carlos Mendoza sobre el uso de la cédula de los clientes. El texto se transcribe sin cambios.
+
+"La uso para distinguir dos clientes con nombre parecido y para dársela al abogado en un cobro judicial. Los vendedores y los cobradores no la necesitan en pantalla. Que la vean solo Luis y yo."
+
+### Octava ronda, continuación
+
+Fecha: 2026-12-24
+
+Fuente: respuestas transmitidas por Emanuel; no es una transcripción literal de Carlos.
+
+- Archivos de Excel exportados: salen sin cédula y queda registrado quién exportó y cuándo. La clave en el archivo es deseable, no obligatoria para el MVP (Should).
+- Aviso de una caída: por correo y por WhatsApp al número de Carlos.
+- Aviso de una filtración: por llamada y por correo.
+- Explicación escrita de una caída: dentro de 24 horas.
+- Explicación escrita de una filtración: en el plazo que diga la ley. Se pregunta al abogado (L-11).
+
+### Octava ronda, cierre
+
+Fecha: 2026-12-24
+
+Fuente: respuesta de Carlos Mendoza sobre el correo de los vendedores, transcrita por Emanuel. El texto se transcribe sin cambios.
+
+"Todos tienen correo. Si alguno no, le creo uno de la empresa para el sistema."
+
+### Octava ronda, segundo cierre
+
+Fecha: 2026-12-24
+
+Fuente: respuesta de Carlos Mendoza sobre quién escribe la cédula, transcrita por Emanuel. El texto se transcribe sin cambios.
+
+"La cédula la ponemos Luis y yo, nadie más."
+
+### Octava ronda, tercer cierre
+
+Fecha: 2026-12-24
+
+Fuente: respuestas de Carlos Mendoza sobre la ficha del cliente y los permisos pendientes, transmitidas por Emanuel.
+
+Frase literal, transcrita sin cambios:
+
+"Lo que Rosa o los cobradores corrigieron a mano en teléfono, WhatsApp y correo manda sobre el Excel. Nombre y RUC los manda la factura."
+
+Lo que sigue lo transmitió Emanuel y no es una transcripción literal de Carlos:
+
+- Teléfono, WhatsApp y correo del cliente los editan Rosa y los cobradores.
+- Plazo y límite de crédito: solo el gerente.
+- Nombre y RUC vienen de la factura; si hay error, lo corrige Luis.
+- Cédula: Luis y el gerente.
+- Consentimiento de WhatsApp: Rosa, el supervisor y el gerente.
+- Disputa: Rosa la registra, el gerente la resuelve y el supervisor la sigue.
+- Inactivar un cliente: solo el gerente, a propuesta de Luis o Rosa. Nada se borra.
+- Notas internas: gerente, supervisor y cobradores.
+- Revertir un pago aplicado: Luis, con motivo escrito. El gerente recibe el aviso y también puede hacerlo.
+
+### Octava ronda, cuarto cierre
+
+Fecha: 2026-12-24
+
+Fuente: respuestas de Carlos Mendoza transmitidas por Emanuel; no es una transcripción literal de Carlos.
+
+- Disputa: la ponen Rosa, Luis o el supervisor (como en PA-06); la resuelve el gerente.
+- Crear un cliente a mano: Luis y el gerente.
+- Dirección y persona de contacto: las editan Rosa y el supervisor. Vendedor asignado y ruta: solo el supervisor y el gerente.
+- El gerente puede corregir todo en la ficha.
+- Nombre o RUC mal en la factura: se corrige en la facturación. Mientras tanto Luis lo corrige en el sistema y, si el Excel trae otro valor, el sistema avisa al gerente sin pisar la corrección.
+- Casilla vacía en el Excel: se conserva lo que había.
+
+### Octava ronda, quinto cierre
+
+Fecha: 2026-12-24
+
+Fuente: respuestas de Carlos Mendoza transmitidas por Emanuel; no es una transcripción literal de Carlos.
+
+- Luis puede llenar la dirección, el contacto, el vendedor y la ruta al crear un cliente, solo en la creación. Después, cada quien con su permiso.
+- Al reimportar, en los demás datos, como la dirección, manda lo corregido a mano, igual que en el teléfono.

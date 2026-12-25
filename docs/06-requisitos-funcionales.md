@@ -9,16 +9,16 @@ El producto es un sistema de cobranza para distribuidoras que venden a crédito.
 **Fuentes**
 
 - `docs/04-requisitos.md`: reglas de negocio (RN) y matriz de roles y permisos (M).
-- `docs/05-respuestas-validacion-carlos.md`: respuestas de Carlos, en siete rondas. Si hay contradicción, manda la más reciente.
+- `docs/05-respuestas-validacion-carlos.md`: respuestas de Carlos, en ocho rondas. Si hay contradicción, manda la más reciente.
 - `docs/decisiones/`: decisiones de Emanuel.
 - `docs/preguntas-abiertas.md`: preguntas abiertas y resueltas (PA).
 - "P27 punto N": punto N de la lista "Tiene que estar sí o sí" de la respuesta 27 de `docs/03-notas-entrevista.md`. "P13", "P18", etc. son otras respuestas de la entrevista.
 
-**Roles:** gerente, supervisor (de ventas), vendedor, cobrador (Rosa y Luis) y contador (externo, solo lectura y exportación). El administrador es un rol del proveedor del sistema, no de la distribuidora (decisión 0007). Lo que la matriz no concede a un rol se deniega (decisión 0006).
+**Roles:** gerente, supervisor (de ventas), vendedor, cobrador (dos roles separados, el de Rosa y el de Luis, con un usuario cada uno; sus nombres están por definir, PA-75) y contador (externo, solo lectura y exportación). El administrador es un rol del proveedor del sistema, no de la distribuidora (decisión 0007). Lo que la matriz no concede a un rol se deniega (decisión 0006).
 
 **Prioridad (MoSCoW)**
 
-- **Must:** sale de los 12 puntos de P27, Carlos lo adelantó al MVP en las rondas de validación o Emanuel lo pidió o lo subió de forma expresa (RF-94, 2026-12-22, que Carlos respaldó después en la 6.ª ronda; y RF-72, 2026-12-23, porque Carlos cuenta con ese respaldo durante una caída, 7.ª ronda).
+- **Must:** sale de los 12 puntos de P27, Carlos lo adelantó al MVP en las rondas de validación o Emanuel lo pidió o lo subió de forma expresa (RF-94, 2026-12-22, que Carlos respaldó después en la 6.ª ronda; RF-72, 2026-12-23, porque Carlos cuenta con ese respaldo durante una caída, 7.ª ronda; y RF-80, 2026-12-24, porque el piloto usa datos reales, decisión 0008; RF-96, 2026-12-24, porque es la única vía para cargar la cédula; y RF-98, 2026-12-24, porque RF-88 conserva lo corregido a mano y necesita que exista la edición).
 - **Should:** pedido o validado por Carlos, sin indicación de que entre en el MVP.
 - **Could:** deseable, sin confirmar o sin pedido de función al sistema.
 - **Won't (por ahora):** dejado expresamente para después del MVP.
@@ -27,7 +27,7 @@ Varios Should ya tienen reglas validadas por Carlos pero sin fecha de entrega. S
 
 **PA:** "abiertas" son dudas sin respuesta. "Resueltas" son preguntas ya respondidas y se citan como origen, no como pendiente. "Respondida, pendiente de criterio legal" significa que Carlos ya contestó y falta el abogado (hoy solo PA-55, por L-02). Un criterio que dependa de una PA abierta no se puede dar por cerrado hasta resolverla.
 
-RF-94 y RF-95 (consentimiento, en el módulo de cobranza y recordatorios) se agregaron después de numerar los demás y por eso están fuera de secuencia.
+RF-94 y RF-95 (consentimiento, en el módulo de cobranza y recordatorios) se agregaron después de numerar los demás y por eso están fuera de secuencia. Lo mismo pasa con RF-96 a RF-98, del módulo de clientes (2026-12-24).
 
 Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamiento) no forman parte de este documento.
 
@@ -35,15 +35,15 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 
 | Módulo | Must | Should | Could | Won't | Total |
 |---|---|---|---|---|---|
-| 1. Clientes | 5 | 5 | 0 | 0 | 10 |
+| 1. Clientes | 7 | 6 | 0 | 0 | 13 |
 | 2. Facturas | 4 | 5 | 0 | 1 | 10 |
-| 3. Pagos | 6 | 4 | 1 | 2 | 13 |
+| 3. Pagos | 6 | 5 | 0 | 2 | 13 |
 | 4. Cobranza y recordatorios | 16 | 7 | 2 | 3 | 28 |
 | 5. Reportes | 4 | 10 | 0 | 1 | 15 |
-| 6. Usuarios y permisos | 5 | 1 | 2 | 0 | 8 |
+| 6. Usuarios y permisos | 6 | 0 | 2 | 0 | 8 |
 | 7. Auditoría | 2 | 0 | 0 | 0 | 2 |
 | 8. Importación | 5 | 3 | 0 | 1 | 9 |
-| **Total** | **47** | **35** | **5** | **8** | **95** |
+| **Total** | **50** | **36** | **4** | **8** | **98** |
 
 ---
 
@@ -89,14 +89,14 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 
 - **Historia:** Como vendedor, quiero ver los datos de contacto de los clientes de mi ruta, para poder ubicarlos.
 - **Criterios de aceptación:**
-  1. Dado un vendedor, cuando abre un cliente de su ruta, entonces ve sus datos personales, y no puede abrir los de clientes de otra ruta.
-  2. Dado el supervisor, cuando abre un cliente de sus vendedores, entonces ve teléfono, correo y persona de contacto, y no ve la cédula. RUC y dirección no se muestran (no nombrados).
-  3. Dado el gerente o un cobrador, cuando abre un cliente, entonces ve sus datos personales.
-  4. Dado el contador, cuando abre un cliente, entonces no ve ningún dato personal.
+  1. Dado un vendedor, cuando abre un cliente de su ruta, entonces ve sus datos personales salvo la cédula, y no puede abrir los de clientes de otra ruta.
+  2. Dado el supervisor, cuando abre un cliente de sus vendedores, entonces ve teléfono, correo, persona de contacto y dirección (esta porque la edita, M-51). El RUC no se muestra (no nombrado). Dado el contador, entonces no ve ningún dato personal.
+  3. Dado el gerente o Luis, cuando abre un cliente, entonces ve sus datos personales y puede ver la cédula (cómo se muestra: RNF-47; quién la escribe: RF-96). Dada Rosa, entonces ve los datos personales salvo la cédula.
+  4. Dado cualquier usuario que no sea el gerente ni Luis, cuando pide un cliente, también por enlace directo, entonces el sistema no le envía la cédula, ni enmascarada.
 - **Prioridad:** Must
-- **Origen de la prioridad:** P27 punto 7; validación PA-25 y PA-34 (M-21)
+- **Origen de la prioridad:** P27 punto 7; validación PA-25 y PA-34 (M-21); 8.ª ronda y decisión 0008 (cédula)
 - **RN:** RN-70
-- **PA:** resueltas: PA-25, PA-34
+- **PA:** abiertas: PA-69 (si el RUC de una persona natural contiene o coincide con su cédula, ese RUC se trata igual que la cédula). Resueltas: PA-25, PA-34, PA-53, PA-71
 
 ### RF-05. Asignar el plazo de crédito de un cliente
 
@@ -108,7 +108,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Prioridad:** Must
 - **Origen de la prioridad:** validación PA-05 (plazo por cliente entra al MVP)
 - **RN:** RN-02, RN-05, RN-08, RN-57, RN-77
-- **PA:** abiertas: PA-51. Resueltas: PA-05
+- **PA:** abiertas: PA-51. Resueltas: PA-05, PA-72
 
 ### RF-06. Aprobar el paso de un cliente nuevo a crédito
 
@@ -120,7 +120,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Prioridad:** Should
 - **Origen de la prioridad:** validación PA-28; no figura en P27
 - **RN:** RN-01, RN-04, RN-77
-- **PA:** abiertas: PA-43. Resueltas: PA-28
+- **PA:** abiertas: PA-43. Resueltas: PA-28, PA-72
 
 ### RF-07. Sugerir el límite de crédito
 
@@ -142,7 +142,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Prioridad:** Should
 - **Origen de la prioridad:** P12; no figura en P27
 - **RN:** RN-05, RN-57
-- **PA:** abiertas: PA-43
+- **PA:** abiertas: PA-43. Resueltas: PA-72
 
 ### RF-09. Marcar un cliente como inactivo
 
@@ -150,21 +150,63 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Criterios de aceptación:**
   1. Dado un cliente que dejó de comprar, cuando se marca inactivo, entonces sus facturas, pagos y gestiones siguen disponibles.
   2. Dado un cliente, cuando un usuario de la distribuidora busca borrarlo, entonces el sistema no ofrece esa opción.
+  3. Dado el gerente, con una propuesta de Luis o Rosa, cuando marca el cliente como inactivo, entonces queda inactivo y se registra quién y cuándo (cómo llega la propuesta: PA-75).
+  4. Dado cualquier otro usuario, incluidos Luis y Rosa, cuando intenta marcarlo como inactivo, entonces el sistema lo rechaza.
 - **Prioridad:** Should
 - **Origen de la prioridad:** P15; no figura en P27
 - **RN:** RN-59, RN-61
-- **PA:** abiertas: PA-43, PA-53
+- **PA:** abiertas: PA-43, PA-75 (propuesta y reactivación). Resueltas: PA-73
 
-### RF-10. Ver las notas internas de un cliente
+### RF-10. Escribir y ver las notas internas de un cliente
 
-- **Historia:** Como supervisor, quiero ver las notas internas de un cliente, para conocer su contexto antes de decidir.
+- **Historia:** Como supervisor, quiero escribir y ver las notas internas de un cliente, para conocer su contexto antes de decidir.
 - **Criterios de aceptación:**
   1. Dado el gerente, el supervisor o un cobrador, cuando abre un cliente con notas, entonces las ve.
   2. Dado un vendedor o el contador, cuando abre el mismo cliente, entonces no ve las notas, ni en pantalla ni en exportaciones.
+  3. Dado el gerente, el supervisor o un cobrador, cuando escribe una nota en un cliente, entonces queda guardada con autor y fecha.
+  4. Dado un vendedor o el contador, cuando intenta escribir una nota, entonces el sistema lo rechaza.
 - **Prioridad:** Should
-- **Origen de la prioridad:** validación PA-33 (define quién las ve); no figura en P27
+- **Origen de la prioridad:** validación PA-33 (quién las ve) y 8.ª ronda, tercer cierre (quién las escribe); no figura en P27
 - **RN:** RN-71
-- **PA:** abiertas: PA-43, PA-53. Resueltas: PA-33
+- **PA:** abiertas: PA-43. Resueltas: PA-33, PA-73
+
+### RF-96. Escribir, corregir o quitar la cédula de un cliente
+
+- **Historia:** Como gerente, quiero que solo Luis y yo pongamos la cédula en la ficha del cliente, para tenerla cuando la necesitemos sin que la maneje nadie más.
+- **Criterios de aceptación:**
+  1. Dado el gerente o Luis en la ficha de un cliente, cuando escribe, corrige o quita la cédula y guarda, entonces la ficha refleja ese cambio.
+  2. Dado cualquier otro usuario, incluida Rosa, cuando intenta escribirla, corregirla o quitarla, también con una solicitud directa, entonces el sistema lo rechaza.
+  3. Dado un cambio de cédula, cuando el gerente lo consulta en la auditoría, entonces ve quién, cuándo, a qué cliente y si se escribió, se cambió o se quitó, sin el número anterior ni el nuevo.
+  4. Dado el gerente o Luis que abre la cédula para corregirla, cuando ve el campo, entonces aparece enmascarada, y si la muestra completa queda registrada como consulta (RNF-47).
+- **Prioridad:** Must
+- **Origen de la prioridad:** decisión 0008 (Emanuel, 2026-12-24) y 8.ª ronda, segundo cierre: es la única vía para cargar la cédula, porque la plantilla de importación no la lleva
+- **RN:** RN-57, RN-58, RN-59, RN-70
+- **PA:** abiertas: PA-69. Resueltas: PA-53, PA-71, PA-72
+
+### RF-97. Crear y editar un cliente a mano
+
+- **Historia:** Como gerente, quiero crear clientes y que quien corresponda corrija su ficha, para tenerla al día sin importar un archivo.
+- **Criterios de aceptación:**
+  1. Dado Luis o el gerente, cuando crea un cliente a mano, entonces queda solo en su empresa, de contado y sin límite de crédito; plazo y límite los asigna solo el gerente (RN-01, RN-05).
+  2. Dado un usuario con permiso sobre el dato (nombre o RUC, M-49; dirección o persona de contacto, M-51; vendedor asignado o zona o ruta, M-52), cuando lo cambia, entonces queda guardado y en la auditoría con usuario, fecha, hora, valor anterior y nuevo.
+  3. Dado un usuario sin permiso para crear o para cambiar ese dato, también con una solicitud directa, o cualquier usuario que intente editar el estado, que calcula el sistema, cuando lo intenta, entonces el sistema lo rechaza.
+  4. Dado Luis que crea un cliente, cuando llena la dirección, la persona de contacto, el vendedor asignado o la zona o ruta, entonces quedan guardados; y cuando después de la creación intenta cambiarlos, también con una solicitud directa, entonces el sistema lo rechaza.
+- **Prioridad:** Should
+- **Origen de la prioridad:** decisión de Emanuel (2026-12-24); se revisa con el estimado de esfuerzo, porque el MVP está grande. Teléfono, WhatsApp y correo se separaron en RF-98. Quién crea y quién edita: 8.ª ronda, tercer, cuarto y quinto cierre
+- **RN:** RN-01, RN-05, RN-47, RN-57, RN-70, RN-80
+- **PA:** abiertas: PA-44 (cómo se reconoce en el Excel un cliente creado a mano), PA-69, PA-75 (cliente sin vendedor y si lo llenado al crear cuenta como corregido a mano). Resueltas: PA-71, PA-72, PA-74
+
+### RF-98. Editar el teléfono, el WhatsApp y el correo de un cliente
+
+- **Historia:** Como cobrador, quiero corregir el teléfono, el WhatsApp y el correo de un cliente, para poder contactarlo.
+- **Criterios de aceptación:**
+  1. Dado Rosa, Luis o el gerente, cuando corrige el teléfono, el WhatsApp o el correo de un cliente de su empresa, entonces la ficha guarda el valor nuevo.
+  2. Dado un cambio guardado, cuando el gerente consulta la auditoría, entonces ve usuario, fecha, hora, valor anterior y nuevo.
+  3. Dado el supervisor, un vendedor o el contador, cuando intenta cambiarlos, también con una solicitud directa, entonces el sistema lo rechaza.
+- **Prioridad:** Must
+- **Origen de la prioridad:** decisión de Emanuel (2026-12-24): RF-88 (Must) conserva lo corregido a mano y necesita que exista la edición. Quién edita: 8.ª ronda, tercer y cuarto cierre
+- **RN:** RN-57, RN-70, RN-80
+- **PA:** resueltas: PA-72, PA-74
 
 ---
 
@@ -203,9 +245,9 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   2. Dada una marca sin motivo, cuando se intenta guardar, entonces el sistema la rechaza.
   3. Dado el gerente, un vendedor o el contador, cuando intenta marcarla, entonces el sistema lo rechaza.
 - **Prioridad:** Must
-- **Origen de la prioridad:** validación PA-06 (marcador en el MVP)
+- **Origen de la prioridad:** validación PA-06 (marcador en el MVP); 8.ª ronda, cuarto cierre (quién la marca)
 - **RN:** RN-38, RN-57
-- **PA:** resueltas: PA-06
+- **PA:** resueltas: PA-06, PA-73, PA-74
 
 ### RF-14. Congelar la cobranza de una factura en disputa
 
@@ -214,10 +256,11 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   1. Dada una factura en disputa, cuando se genera la lista de recordatorios, entonces no se prepara mensaje para esa factura (si aparece marcada: PA-50).
   2. Dada una factura en disputa como única factura que supera el umbral, cuando se evalúa el bloqueo, entonces el cliente no queda bloqueado.
   3. Dado un cliente con otra factura no disputada que supera el umbral, cuando se evalúa el bloqueo, entonces sí queda bloqueado.
+  4. Dada una factura en disputa, cuando el gerente la resuelve, entonces se levanta la marca y vuelve a contar para recordatorios y bloqueo; si lo intenta otro usuario, el sistema lo rechaza.
 - **Prioridad:** Must
-- **Origen de la prioridad:** validación PA-06
+- **Origen de la prioridad:** validación PA-06; 8.ª ronda, tercer cierre (quién resuelve)
 - **RN:** RN-38, RN-47
-- **PA:** abiertas: PA-46, PA-50, PA-53 (quién resuelve la disputa y levanta la marca). Resueltas: PA-06
+- **PA:** abiertas: PA-46, PA-50. Resueltas: PA-06, PA-73
 
 ### RF-15. Pedir la anulación de una factura
 
@@ -419,13 +462,14 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 
 - **Historia:** Como cobrador, quiero revertir un pago mal aplicado indicando el motivo, para corregir saldos sin perder el rastro.
 - **Criterios de aceptación:**
-  1. Dado un pago aplicado, cuando se revierte con un motivo, entonces las facturas recuperan su saldo anterior a ese pago.
+  1. Dado un pago aplicado, cuando Luis o el gerente lo revierte con un motivo escrito, entonces las facturas recuperan su saldo anterior a ese pago.
   2. Dada una reversión, cuando se consulta la auditoría, entonces aparece quién, cuándo y el motivo.
-  3. Dada una reversión sin motivo, cuando se intenta guardar, entonces el sistema la rechaza.
-- **Prioridad:** Could
-- **Origen de la prioridad:** propuesta del tutor (P30), **sin confirmar con Carlos**
+  3. Dada una reversión sin motivo escrito, o pedida por alguien que no sea Luis ni el gerente, cuando se intenta guardar, entonces el sistema la rechaza.
+  4. Dada una reversión hecha por Luis, cuando se guarda, entonces el gerente recibe un aviso (por dónde llega: PA-75).
+- **Prioridad:** Should
+- **Origen de la prioridad:** decisión de Emanuel (2026-12-24). Función propuesta por el tutor (P30); Carlos respondió quién revierte (8.ª ronda, tercer cierre, no literal), sin fecha de entrega
 - **RN:** RN-26, RN-57
-- **PA:** abiertas: PA-53 (quién puede revertir)
+- **PA:** abiertas: PA-75 (aviso al gerente). Resueltas: PA-73
 
 ### RF-32. Adjuntar y abrir la foto del comprobante
 
@@ -567,14 +611,14 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 
 - **Historia:** Como gerente, quiero que los recordatorios salgan solo a los contactos con consentimiento registrado y que Rosa llame a los demás, para hacerlo bien sin dejar de cobrar.
 - **Criterios de aceptación:**
-  1. Dado Rosa, el supervisor o el gerente (M-42; el gerente por indicación de Emanuel, sin confirmar con Carlos), cuando registra el consentimiento de un contacto, entonces quedan guardados la fecha, el medio y quién lo registró.
+  1. Dado Rosa, el supervisor o el gerente (M-42), cuando registra el consentimiento de un contacto, entonces quedan guardados la fecha, el medio y quién lo registró.
   2. Dado un vendedor, Luis o el contador, o un registro sin fecha o sin medio, cuando se intenta guardar el consentimiento, entonces el sistema lo rechaza.
   3. Dada la preparación de recordatorios, cuando se genera la lista, entonces solo se preparan mensajes para contactos con consentimiento registrado y los demás aparecen en la lista de llamadas de Rosa.
   4. Dado un contacto sin consentimiento registrado, cuando se intenta enviarle un mensaje, entonces el sistema no lo permite; la única excepción es la solicitud de permiso de RF-95, y solo cuando esté disponible.
 - **Prioridad:** Must
 - **Origen de la prioridad:** indicación de Emanuel (2026-12-22); validación PA-55 (6.ª ronda de Carlos, para el arranque de marzo)
 - **RN:** RN-54, RN-57
-- **PA:** PA-55 (respondida, pendiente de criterio legal L-02: la forma válida del consentimiento, `docs/investigacion-legal.md`). Abiertas: PA-50 (lista de llamadas), PA-53 (cómo se distingue a Rosa de Luis).
+- **PA:** PA-55 (respondida, pendiente de criterio legal L-02: la forma válida del consentimiento, `docs/investigacion-legal.md`). Abiertas: PA-50 (lista de llamadas). Resueltas: PA-53, PA-72
 
 ### RF-95. Enviar una solicitud de permiso a un contacto
 
@@ -904,10 +948,11 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Criterios de aceptación:**
   1. Dado el reporte, cuando se abre, entonces lista cada factura en disputa con motivo, autor y fecha.
   2. Dada una factura que deja de estar en disputa, cuando se actualiza el reporte, entonces ya no aparece como abierta.
+  3. Dado el supervisor, cuando abre el reporte, entonces ve las disputas de los clientes de sus vendedores (qué más incluye seguirlas: PA-75).
 - **Prioridad:** Should
-- **Origen de la prioridad:** P13; no figura en P27. El marcador es Must (RF-13).
+- **Origen de la prioridad:** P13; no figura en P27. El marcador es Must (RF-13). El seguimiento del supervisor: 8.ª ronda, tercer cierre
 - **RN:** RN-38
-- **PA:** abiertas: PA-43, PA-53
+- **PA:** abiertas: PA-43, PA-75 (seguimiento del supervisor). Resueltas: PA-73
 
 ### RF-69. Ver los días promedio de cobro mes a mes
 
@@ -997,13 +1042,14 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 
 - **Historia:** Como gerente, quiero crear usuarios y asignarles un rol, para controlar quién entra y qué puede hacer.
 - **Criterios de aceptación:**
-  1. Dado el gerente, cuando crea un usuario, entonces le asigna uno de estos roles: gerente, supervisor, vendedor, cobrador o contador.
+  1. Dado el gerente, cuando crea un usuario para una persona, entonces le asigna uno de estos roles: gerente, supervisor, vendedor, el de cobrador de Rosa, el de cobrador de Luis o contador; Rosa y Luis quedan en usuarios distintos.
   2. Dado un usuario desactivado, cuando intenta entrar, entonces no accede y sus registros anteriores se conservan.
   3. Dado un rol distinto del gerente, cuando intenta gestionar usuarios, entonces el sistema lo rechaza.
+  4. Dado el gerente, cuando cierra las sesiones de un usuario de su empresa sin desactivarlo, entonces esas sesiones dejan de servir, el usuario sigue activo y el cierre queda en la auditoría (RNF-52).
 - **Prioridad:** Must
-- **Origen de la prioridad:** P27 punto 7; validación PA-35
-- **RN:** RN-59, RN-70
-- **PA:** abiertas: PA-53 (cómo se distingue a Rosa de Luis y quién es el respaldo). Resueltas: PA-35
+- **Origen de la prioridad:** P27 punto 7; validación PA-35; decisión 0008 (cierre de sesiones)
+- **RN:** RN-59, RN-70, RN-100
+- **PA:** abiertas: PA-75 (nombres de los dos roles de cobrador y si falta algún respaldo). Resueltas: PA-35, PA-53, PA-73
 
 ### RF-77. Negar toda acción no concedida al rol
 
@@ -1011,7 +1057,7 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Criterios de aceptación:**
   1. Dada una acción que la matriz no concede a un rol, cuando un usuario de ese rol la intenta, entonces se rechaza, también si la pide por un enlace directo.
   2. Dado el contador, cuando intenta crear, modificar o anular cualquier dato, entonces se rechaza.
-  3. Dada cada celda de la matriz, cuando se prueba con un usuario de ese rol, entonces el resultado coincide con la matriz.
+  3. Dada cada celda de la matriz, cuando se prueba con un usuario de ese rol, entonces el resultado coincide con la matriz (la columna cobrador se prueba con el rol de Rosa y con el de Luis por separado).
 - **Prioridad:** Must
 - **Origen de la prioridad:** P27 punto 7; decisión 0006
 - **RN:** RN-25, RN-80
@@ -1049,16 +1095,16 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   1. Dada una empresa sin autorización vigente, cuando el proveedor intenta ver datos de sus clientes, entonces se le niega.
   2. Dada una autorización del gerente, cuando el proveedor accede, entonces el acceso queda registrado con quién y cuándo.
   3. Dado un rol distinto del gerente, cuando intenta autorizar, entonces el sistema lo rechaza.
-- **Prioridad:** Should
-- **Origen de la prioridad:** P23 y decisión 0007; no figura en P27
+- **Prioridad:** Must
+- **Origen de la prioridad:** decisión 0008 (2026-12-24): el piloto usa datos reales; pedido en P23 y coherente con la decisión 0007
 - **RN:** RN-67
-- **PA:** abiertas: PA-43
+- **PA:** ninguna
 
 ### RF-81. Borrar datos de forma definitiva
 
 - **Historia:** Como gerente, quiero pedir por escrito al administrador del proveedor un borrado definitivo, para cumplir un requerimiento legal.
 - **Criterios de aceptación:**
-  1. Dado un usuario de la distribuidora, incluido el gerente, cuando busca borrar datos, entonces no puede hacerlo.
+  1. Dado un usuario de la distribuidora, incluido el gerente, cuando busca borrar datos, entonces no puede hacerlo; la única excepción es que el gerente o Luis quiten la cédula de una ficha (RN-59, RF-96).
   2. Dada una solicitud escrita del gerente con razón, cuando el administrador ejecuta el borrado, entonces queda registrado en la auditoría.
   3. Dado un borrado sin solicitud registrada, cuando se intenta, entonces no se ejecuta.
 - **Prioridad:** Could
@@ -1086,8 +1132,9 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Historia:** Como gerente, quiero que quede registrado quién hizo cada cosa y cuándo, para rastrear errores.
 - **Criterios de aceptación:**
   1. Dado un usuario que registra, aplica, confirma o cambia un dato, cuando guarda, entonces se crea un registro con usuario, fecha, hora y acción.
-  2. Dado un cambio a un dato existente, cuando se consulta su registro, entonces muestra el valor anterior y el nuevo.
+  2. Dado un cambio a un dato existente, cuando se consulta su registro, entonces muestra el valor anterior y el nuevo (de la cédula solo se registra que se quitó o cambió, sin ningún número: RN-59, RF-96).
   3. Dado cualquier usuario de la distribuidora, cuando intenta modificar o borrar un registro, entonces no puede.
+  4. Dado el gerente o Luis, cuando muestra una cédula completa, entonces se crea un registro con usuario, cliente, fecha y hora, sin el número (RNF-47).
 - **Prioridad:** Must
 - **Origen de la prioridad:** P27 punto 11
 - **RN:** RN-57, RN-59
@@ -1116,10 +1163,11 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
   1. Dada una plantilla válida, cuando Rosa, Luis o el gerente la importa, entonces los clientes quedan creados en su empresa y el número creado coincide con las filas válidas.
   2. Dado el supervisor, un vendedor o el contador, cuando intenta importar, entonces el sistema lo rechaza.
   3. Dada una importación, cuando termina, entonces no se escribe nada en el sistema de facturación.
+  4. Dado un archivo de clientes con una columna de más, como una de cédula, que la plantilla no lleva, cuando se importa, entonces el archivo no se rechaza por ella, el aviso la indica y su contenido no se guarda (RF-87, RNF-48).
 - **Prioridad:** Must
-- **Origen de la prioridad:** P27 punto 2; validación PA-35; decisión 0001
+- **Origen de la prioridad:** P27 punto 2; validación PA-35; decisiones 0001 y 0008 (cédula)
 - **RN:** RN-70, RN-75, RN-90
-- **PA:** abiertas: PA-44. Resueltas: PA-14, PA-35
+- **PA:** abiertas: PA-44. Resueltas: PA-14, PA-35, PA-71, PA-72
 
 ### RF-86. Importar facturas pendientes
 
@@ -1139,23 +1187,25 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 - **Criterios de aceptación:**
   1. Dado un archivo con filas erróneas, cuando se importa, entonces el aviso indica para cada error la fila, el campo y la causa.
   2. Dada una importación, cuando termina, entonces muestra cuántas filas se cargaron y cuántas se rechazaron, y la suma es el total de filas.
-  3. Dado un archivo que no sigue la plantilla, cuando se importa, entonces se rechaza completo y no cambia ningún dato.
+  3. Dado un archivo al que le falta una columna obligatoria de la plantilla, cuando se importa, entonces se rechaza completo y no cambia ningún dato.
+  4. Dado un archivo con todas las columnas obligatorias y alguna de más, cuando se importa, entonces no se rechaza por ella, el aviso indica qué columna se ignoró, sin mostrar su contenido, y ese contenido no se guarda.
 - **Prioridad:** Must
 - **Origen de la prioridad:** P27 punto 2
 - **RN:** RN-90
-- **PA:** abiertas: PA-44 (si las filas válidas se cargan cuando otras fallan)
+- **PA:** abiertas: PA-44 (qué columnas son obligatorias y si las filas válidas se cargan cuando otras fallan)
 
 ### RF-88. Actualizar la cartera dos veces al día
 
 - **Historia:** Como cobrador, quiero importar archivos a las 8 a.m. y a la 1 p.m., para trabajar con facturas al día.
 - **Criterios de aceptación:**
   1. Dada una importación de las 8 a.m., cuando se importa otra a la 1 p.m. el mismo día, entonces las facturas nuevas aparecen y las existentes se actualizan.
-  2. Dado el mismo archivo importado dos veces, cuando termina la segunda, entonces no hay facturas duplicadas ni cambian los saldos.
-  3. Dada una factura con pagos aplicados, cuando se reimporta, entonces los pagos aplicados se conservan.
+  2. Dado un archivo ya importado, cuando se importa de nuevo, entonces no hay facturas duplicadas, los pagos aplicados se conservan y los saldos no cambian.
+  3. Dado un dato de la ficha corregido a mano (teléfono, WhatsApp, correo, nombre, RUC u otro que traiga el Excel, como la dirección), cuando se reimporta con otro valor, entonces se conserva el corregido y, si es el nombre o el RUC, el sistema avisa al gerente.
+  4. Dada una reimportación, cuando el nombre o el RUC sin corrección a mano trae otro valor, entonces queda el de la factura; y cuando una casilla viene vacía, entonces se conserva lo que había.
 - **Prioridad:** Must
-- **Origen de la prioridad:** validación PA-09 (MVP)
-- **RN:** RN-78
-- **PA:** abiertas: PA-44. Resueltas: PA-09
+- **Origen de la prioridad:** validación PA-09 (MVP); 8.ª ronda, tercer, cuarto y quinto cierre (qué valor manda)
+- **RN:** RN-78, RN-101
+- **PA:** abiertas: PA-44, PA-75 (archivo de clientes, si lo llenado al crear cuenta como corregido a mano y por dónde llega el aviso). Resueltas: PA-09, PA-72, PA-74
 
 ### RF-89. Importar notas de crédito
 
@@ -1245,6 +1295,9 @@ Los requisitos no funcionales (rendimiento, disponibilidad, retención, alojamie
 | RF-88 | Importar 2 veces al día en el MVP | validación PA-09 |
 | RF-89 | Notas de crédito entran al MVP por importación | validación PA-10 |
 | RF-72 | Respaldo de la cartera por correo, dos veces al día | decisión de Emanuel (2026-12-23); validación PA-58 (7.ª ronda); 7.ª ronda, cierre |
+| RF-80 | El proveedor accede a los datos solo con autorización del gerente | decisión 0008 (2026-12-24); P23 |
+| RF-96 | El gerente y Luis escriben la cédula en la ficha | 8.ª ronda, segundo cierre; decisión 0008 (2026-12-24) |
+| RF-98 | Corregir a mano teléfono, WhatsApp y correo, que RF-88 (Must) conserva al reimportar | decisión de Emanuel (2026-12-24); 8.ª ronda, tercer y cuarto cierre |
 
 El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalles de los recordatorios y exentos (RF-39, RF-40, RF-42, RF-44, RF-45, RF-49) se apoyan en los puntos 3, 8 y 9 y los precisan las rondas de validación.
 
@@ -1264,6 +1317,9 @@ El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalle
 | RF-08 | Should | RN-05, RN-57 |
 | RF-09 | Should | RN-59, RN-61 |
 | RF-10 | Should | RN-71 |
+| RF-96 | Must | RN-57, RN-58, RN-59, RN-70 |
+| RF-97 | Should | RN-01, RN-05, RN-47, RN-57, RN-70, RN-80 |
+| RF-98 | Must | RN-57, RN-70, RN-80 |
 | RF-11 | Must | RN-06, RN-07, RN-89, RN-99 |
 | RF-12 | Must | RN-20, RN-24, RN-31 |
 | RF-13 | Must | RN-38, RN-57 |
@@ -1284,7 +1340,7 @@ El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalle
 | RF-28 | Should | RN-27 |
 | RF-29 | Should | RN-29, RN-77 |
 | RF-30 | Should | RN-29, RN-30 |
-| RF-31 | Could | RN-26, RN-57 |
+| RF-31 | Should | RN-26, RN-57 |
 | RF-32 | Won't | RN-24, RN-72 |
 | RF-33 | Won't | RN-25, RN-91 |
 | RF-34 | Must | RN-11, RN-12, RN-70, RN-77 |
@@ -1331,11 +1387,11 @@ El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalle
 | RF-73 | Should | RN-97 |
 | RF-74 | Won't | RN-70 |
 | RF-75 | Must | RN-70, RN-73 |
-| RF-76 | Must | RN-59, RN-70 |
+| RF-76 | Must | RN-59, RN-70, RN-100 |
 | RF-77 | Must | RN-25, RN-80 |
 | RF-78 | Must | RN-70, RN-80 |
 | RF-79 | Must | RN-74 |
-| RF-80 | Should | RN-67 |
+| RF-80 | Must | RN-67 |
 | RF-81 | Could | RN-59, RN-60 |
 | RF-82 | Could | RN-66 |
 | RF-83 | Must | RN-57, RN-59 |
@@ -1343,7 +1399,7 @@ El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalle
 | RF-85 | Must | RN-70, RN-75, RN-90 |
 | RF-86 | Must | RN-70, RN-75, RN-90 |
 | RF-87 | Must | RN-90 |
-| RF-88 | Must | RN-78 |
+| RF-88 | Must | RN-78, RN-101 |
 | RF-89 | Must | RN-31, RN-90 |
 | RF-90 | Should | RN-35 |
 | RF-91 | Should | RN-90 |
@@ -1366,4 +1422,4 @@ El formulario de cobro en ruta sin foto (RF-23, validación PA-11) y los detalle
 | RN-94 | Ubicación de los datos: no funcional (PA-16, abierta). |
 | RN-98 | Fusionada en RN-07. |
 
-Reglas cubiertas solo por RF que no entran al MVP (Could o Won't): RN-09, RN-10, RN-26, RN-32, RN-33, RN-42, RN-43, RN-44, RN-45, RN-60, RN-66, RN-72, RN-88, RN-91.
+Reglas cubiertas solo por RF que no entran al MVP (Could o Won't): RN-09, RN-10, RN-32, RN-33, RN-42, RN-43, RN-44, RN-45, RN-60, RN-66, RN-72, RN-88, RN-91.
